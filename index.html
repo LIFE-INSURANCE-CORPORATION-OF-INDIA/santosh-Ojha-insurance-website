@@ -362,6 +362,36 @@
         }
         .office .button { flex-shrink: 0; }
 
+        .photo-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+        .photo-gallery-link {
+            display: flex;
+            min-width: 0;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #e5eaf1;
+            border-radius: 18px;
+            background: var(--surface);
+            box-shadow: 0 12px 35px rgb(17 38 71 / 7%);
+            transition: transform .25s, box-shadow .25s;
+        }
+        .photo-gallery-link:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 45px rgb(17 38 71 / 12%);
+        }
+        .photo-gallery-link img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            transition: transform .25s;
+        }
+        .photo-gallery-link:hover img { transform: scale(1.025); }
+        .photo-gallery-caption { padding: 12px 14px; font-weight: 750; }
+
         footer { padding: 24px 16px; color: rgb(255 255 255 / 82%); text-align: center; background: var(--navy); }
         footer p { margin: 0; }
         footer a { color: #fff; font-weight: 800; }
@@ -383,6 +413,7 @@
             .callback-field p { grid-column: auto; }
             .section-heading { align-items: start; flex-direction: column; gap: 4px; margin-top: 44px; }
             .grid { grid-template-columns: 1fr; }
+            .photo-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .policy-list { grid-template-columns: 1fr; }
             .card-art { height: 210px; }
             .office { grid-template-columns: 1fr; }
@@ -395,6 +426,7 @@
             .advisor-card { grid-template-columns: 68px 1fr; gap: 12px; padding: 14px; }
             .advisor-avatar { width: 68px; height: 68px; }
             .advisor-details { grid-template-columns: 1fr; gap: 0; }
+            .photo-gallery-grid { grid-template-columns: 1fr; }
             .advisor-details dt { display: none; }
             .actions { display: grid; }
             .actions .button { width: 100%; }
@@ -553,6 +585,26 @@
             <a class="button button-call" href="tel:+919234776779" data-i18n="officeCallButton">📞 9234776779</a>
         </section>
         <p class="disclaimer" data-i18n="disclaimer">Insurance benefits, eligibility and claims are subject to policy terms and conditions.</p>
+        <section class="photo-gallery" aria-label="Photo gallery" data-i18n-aria="galleryHeading">
+            <div class="section-heading">
+                <h2 data-i18n="galleryHeading">Photo Gallery</h2>
+                <p data-i18n="gallerySubtitle">Click any photo to view it full size</p>
+            </div>
+            <div class="photo-gallery-grid">
+                <a class="photo-gallery-link" href="assets/santosh-ojha-gallery-1.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size photo: Santosh Ojha at an indoor gathering" data-i18n-aria="galleryOpen1">
+                    <img src="assets/santosh-ojha-gallery-1.jpg" alt="Santosh Ojha at an indoor gathering" data-i18n-alt="galleryAlt1">
+                    <span class="photo-gallery-caption" data-i18n="galleryCaption1">At an indoor gathering</span>
+                </a>
+                <a class="photo-gallery-link" href="assets/santosh-ojha-gallery-2.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size photo: Santosh Ojha with a Buddha statue" data-i18n-aria="galleryOpen2">
+                    <img src="assets/santosh-ojha-gallery-2.jpg" alt="Santosh Ojha with a Buddha statue" data-i18n-alt="galleryAlt2">
+                    <span class="photo-gallery-caption" data-i18n="galleryCaption2">With the Buddha statue</span>
+                </a>
+                <a class="photo-gallery-link" href="assets/santosh-ojha-gallery-3.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size photo: Santosh Ojha in the garden" data-i18n-aria="galleryOpen3">
+                    <img src="assets/santosh-ojha-gallery-3.jpg" alt="Santosh Ojha in the garden" data-i18n-alt="galleryAlt3">
+                    <span class="photo-gallery-caption" data-i18n="galleryCaption3">In the garden</span>
+                </a>
+            </div>
+        </section>
     </main>
 
     <a class="button button-whatsapp floating-whatsapp" href="https://wa.me/919234776779" data-whatsapp-message="general" target="_blank" rel="noopener noreferrer" aria-label="Chat with Santosh Ojha on WhatsApp" data-i18n-aria="whatsappAria">
@@ -574,6 +626,17 @@
                 licName: "Life Insurance Corporation of India",
                 advisorName: "Santosh Kumar Ojha",
                 advisorRole: "Chief Insurance Advisor",
+                galleryHeading: "Photo Gallery",
+                gallerySubtitle: "Click any photo to view it full size",
+                galleryOpen1: "Open full-size photo: Santosh Ojha at an indoor gathering",
+                galleryOpen2: "Open full-size photo: Santosh Ojha with a Buddha statue",
+                galleryOpen3: "Open full-size photo: Santosh Ojha in the garden",
+                galleryAlt1: "Santosh Ojha at an indoor gathering",
+                galleryAlt2: "Santosh Ojha with a Buddha statue",
+                galleryAlt3: "Santosh Ojha in the garden",
+                galleryCaption1: "At an indoor gathering",
+                galleryCaption2: "With the Buddha statue",
+                galleryCaption3: "In the garden",
                 mobile: "Mobile",
                 alternateNumber: "Alternate Number",
                 office: "Office",
@@ -662,6 +725,17 @@
                 licName: "भारतीय जीवन बीमा निगम",
                 advisorName: "संतोष कुमार ओझा",
                 advisorRole: "मुख्य बीमा सलाहकार",
+                galleryHeading: "फोटो गैलरी",
+                gallerySubtitle: "पूरी तस्वीर देखने के लिए किसी भी फोटो पर क्लिक करें",
+                galleryOpen1: "पूरी तस्वीर खोलें: संतोष ओझा एक कार्यक्रम में",
+                galleryOpen2: "पूरी तस्वीर खोलें: संतोष ओझा बुद्ध प्रतिमा के साथ",
+                galleryOpen3: "पूरी तस्वीर खोलें: संतोष ओझा बगीचे में",
+                galleryAlt1: "संतोष ओझा एक कार्यक्रम में",
+                galleryAlt2: "संतोष ओझा बुद्ध प्रतिमा के साथ",
+                galleryAlt3: "संतोष ओझा बगीचे में",
+                galleryCaption1: "एक कार्यक्रम में",
+                galleryCaption2: "बुद्ध प्रतिमा के साथ",
+                galleryCaption3: "बगीचे में",
                 mobile: "मोबाइल",
                 alternateNumber: "वैकल्पिक नंबर",
                 office: "कार्यालय",

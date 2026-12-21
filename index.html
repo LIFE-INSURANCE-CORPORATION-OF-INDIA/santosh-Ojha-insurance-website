@@ -521,6 +521,7 @@
                 callbackPlaceholder: "Enter your phone number",
                 callbackHint: "Only added to the WhatsApp draft when you click an enquiry button; this website does not save it.",
                 callbackSubmit: "Add number to WhatsApp",
+                callbackNumberReady: "Number entered. Press “Add number to WhatsApp” to include it in your message. It isn't verified.",
                 callbackNumberAdded: "Number added to the WhatsApp draft. It has not been verified.",
                 callbackNumberRequired: "Enter your phone number first.",
                 callbackNumberMessage: "My callback number is: ",
@@ -584,6 +585,7 @@
                 callbackPlaceholder: "अपना फ़ोन नंबर लिखें",
                 callbackHint: "यह वेबसाइट नंबर सेव नहीं करती; यह केवल WhatsApp संदेश के ड्राफ्ट में जुड़ता है।",
                 callbackSubmit: "नंबर WhatsApp संदेश में जोड़ें",
+                callbackNumberReady: "नंबर लिखा गया। इसे WhatsApp संदेश में जोड़ने के लिए “नंबर WhatsApp संदेश में जोड़ें” दबाएँ। इसकी पुष्टि नहीं हुई है।",
                 callbackNumberAdded: "नंबर WhatsApp संदेश में जुड़ गया। इसकी पुष्टि नहीं हुई है।",
                 callbackNumberRequired: "पहले अपना फ़ोन नंबर लिखें।",
                 callbackNumberMessage: "कॉलबैक के लिए मेरा नंबर है: ",
@@ -694,8 +696,10 @@
         const callbackStatus = document.querySelector("#callback-status");
         callbackInput.addEventListener("input", () => {
             callbackNumberForMessage = "";
-            callbackStatusKey = "";
-            callbackStatus.textContent = "";
+            callbackStatusKey = callbackInput.value.trim() ? "callbackNumberReady" : "";
+            callbackStatus.textContent = callbackStatusKey
+                ? translations[currentLanguage][callbackStatusKey]
+                : "";
             updateWhatsappLinks();
         });
         document.querySelector("#callback-submit").addEventListener("click", () => {

@@ -79,6 +79,26 @@
         .detail-card p { margin: 0; color: var(--muted); }
         .detail-card ul { margin: 14px 0 0; padding-left: 22px; color: var(--muted); }
         .detail-card li + li { margin-top: 8px; }
+        .quote-form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 18px;
+        }
+        .form-field { display: grid; gap: 6px; }
+        .form-field.full, .form-note, .quote-button { grid-column: 1 / -1; }
+        .form-field label { font-weight: 750; }
+        .form-field input {
+            width: 100%;
+            min-height: 46px;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            color: var(--ink);
+            background: #fff;
+            font: inherit;
+        }
+        .form-note { margin: 0; color: var(--muted); font-size: .9rem; }
         .notice {
             margin: 18px 0;
             padding: 14px 16px;
@@ -105,6 +125,8 @@
             .site-header { padding: 14px 16px; }
             .topbar { align-items: flex-start; flex-direction: column-reverse; }
             main { width: min(100% - 24px, 960px); margin-top: 24px; }
+            .quote-form { grid-template-columns: 1fr; }
+            .form-field.full, .form-note, .quote-button { grid-column: 1; }
             .quote-button { width: 100%; }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -151,7 +173,26 @@
             </ul>
         </section>
         <p class="notice" data-i18n="sourceNote">The plan name, number and category shown here come from the supplied list and have not been independently verified. This page does not promise a return or calculate a premium.</p>
-        <a id="quote-link" class="quote-button" href="https://wa.me/919234776779" target="_blank" rel="noopener noreferrer" data-i18n="quoteButton">Ask for a personalized quote on WhatsApp</a>
+        <form id="quote-form" class="quote-form">
+            <div class="form-field">
+                <label for="customer-name" data-i18n="nameLabel">Your name</label>
+                <input id="customer-name" name="customerName" type="text" autocomplete="name" maxlength="80" placeholder="Enter your name" data-i18n-placeholder="namePlaceholder" required>
+            </div>
+            <div class="form-field">
+                <label for="customer-age" data-i18n="ageLabel">Age of applicant / person to insure</label>
+                <input id="customer-age" name="age" type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="Age in years" data-i18n-placeholder="agePlaceholder" required>
+            </div>
+            <div class="form-field">
+                <label for="desired-amount" data-i18n="amountLabel">Desired cover / investment amount (₹)</label>
+                <input id="desired-amount" name="amount" type="number" inputmode="numeric" min="1" step="1" placeholder="Enter an amount" data-i18n-placeholder="amountPlaceholder" required>
+            </div>
+            <div class="form-field">
+                <label for="preferred-term" data-i18n="termLabel">Preferred policy term in years (optional)</label>
+                <input id="preferred-term" name="term" type="number" inputmode="numeric" min="1" max="100" step="1" placeholder="Optional" data-i18n-placeholder="termPlaceholder">
+            </div>
+            <p class="form-note" data-i18n="formPrivacy">These details go into a WhatsApp draft only after you submit. This website does not save them; review and send the message yourself.</p>
+            <button id="quote-submit" class="quote-button" type="submit" data-i18n="quoteButton">Prepare quote message on WhatsApp</button>
+        </form>
     </main>
     <script>
         const plans = {
@@ -229,6 +270,15 @@
                 backToPlans: "← All LIC plans",
                 planDetails: "Plan details",
                 planNumber: "Plan number",
+                nameLabel: "Your name",
+                namePlaceholder: "Enter your name",
+                ageLabel: "Age of applicant / person to insure",
+                agePlaceholder: "Age in years",
+                amountLabel: "Desired cover / investment amount (₹)",
+                amountPlaceholder: "Enter an amount",
+                termLabel: "Preferred policy term in years (optional)",
+                termPlaceholder: "Optional",
+                formPrivacy: "These details go into a WhatsApp draft only after you submit. This website does not save them; review and send the message yourself.",
                 summaryHeading: "In simple terms",
                 premiumHeading: "Your premium and benefits",
                 premiumIntro: "Premium and benefits vary by person and policy. Ask for a personalized LIC illustration before deciding.",
@@ -240,9 +290,18 @@
                 confirm2: "Check when premiums are due, when benefits may be paid and what exclusions or charges apply.",
                 confirm3: "Confirm the plan is currently available and check its number with LIC or an authorized advisor.",
                 sourceNote: "Plan names, numbers and summaries are based on the supplied list and have not been independently confirmed with LIC. This page does not promise a return or calculate a premium.",
-                quoteButton: "Ask for a personalized quote on WhatsApp",
-                quoteMessageStart: "Hello Santosh ji, I would like a personalized quote for",
-                quoteMessageEnd: "My age: [add]. Desired sum assured: [add]. Preferred term/payment frequency: [add]. Please share the current official LIC benefit illustration, payable premium, and guaranteed and non-guaranteed benefits.",
+                quoteButton: "Prepare quote message on WhatsApp",
+                quoteMessage: {
+                    greeting: "Hello Santosh ji, please prepare a quote for",
+                    name: "Name",
+                    age: "Applicant / insured person's age",
+                    ageUnit: "years",
+                    amount: "Desired cover / investment amount",
+                    term: "Preferred term",
+                    termUnit: "years",
+                    noTerm: "Please suggest suitable options",
+                    closing: "Please share the current LIC illustration and explain the payable premium and benefits."
+                },
                 notFound: "Plan not found"
             },
             hi: {
@@ -251,6 +310,15 @@
                 backToPlans: "← सभी LIC योजनाएँ",
                 planDetails: "योजना की जानकारी",
                 planNumber: "प्लान नंबर",
+                nameLabel: "आपका नाम",
+                namePlaceholder: "अपना नाम लिखें",
+                ageLabel: "आवेदक / बीमा कराने वाले व्यक्ति की उम्र",
+                agePlaceholder: "उम्र (वर्षों में)",
+                amountLabel: "चाही गई बीमा राशि / निवेश राशि (₹)",
+                amountPlaceholder: "राशि लिखें",
+                termLabel: "पसंदीदा पॉलिसी अवधि (वर्ष, वैकल्पिक)",
+                termPlaceholder: "वैकल्पिक",
+                formPrivacy: "जानकारी submit करने के बाद ही WhatsApp draft में जाएगी। वेबसाइट इसे सेव नहीं करती; भेजने से पहले संदेश जाँचकर खुद भेजें।",
                 summaryHeading: "सरल भाषा में",
                 premiumHeading: "आपका प्रीमियम और लाभ",
                 premiumIntro: "प्रीमियम और लाभ व्यक्ति तथा पॉलिसी के अनुसार बदलते हैं। फैसला करने से पहले LIC से अपने लिए illustration माँगें।",
@@ -262,9 +330,18 @@
                 confirm2: "प्रीमियम कब देना है, लाभ कब मिल सकते हैं और कौन-से अपवाद या शुल्क लागू हैं—जाँचें।",
                 confirm3: "LIC या अधिकृत सलाहकार से योजना की उपलब्धता और प्लान नंबर पक्का करें।",
                 sourceNote: "योजना के नाम, नंबर और सारांश दी गई सूची पर आधारित हैं; LIC से स्वतंत्र पुष्टि नहीं हुई है। यह पेज रिटर्न का वादा या प्रीमियम की गणना नहीं करता।",
-                quoteButton: "WhatsApp पर व्यक्तिगत कोट माँगें",
-                quoteMessageStart: "नमस्ते संतोष जी, मुझे इस योजना का व्यक्तिगत कोट चाहिए:",
-                quoteMessageEnd: "मेरी उम्र: [भरें]। अपेक्षित बीमा राशि: [भरें]। पसंदीदा अवधि/भुगतान आवृत्ति: [भरें]। कृपया LIC का मौजूदा आधिकारिक benefit illustration, प्रीमियम और गारंटीड व नॉन-गारंटीड लाभ साझा करें।",
+                quoteButton: "WhatsApp कोट संदेश तैयार करें",
+                quoteMessage: {
+                    greeting: "नमस्ते संतोष जी, कृपया इस योजना का कोट तैयार करें:",
+                    name: "नाम",
+                    age: "आवेदक / बीमा कराने वाले व्यक्ति की उम्र",
+                    ageUnit: "वर्ष",
+                    amount: "चाही गई बीमा राशि / निवेश राशि",
+                    term: "पसंदीदा अवधि",
+                    termUnit: "वर्ष",
+                    noTerm: "उपयुक्त विकल्प सुझाएँ",
+                    closing: "कृपया LIC का मौजूदा illustration साझा करें और प्रीमियम व लाभ समझाएँ।"
+                },
                 notFound: "योजना नहीं मिली"
             }
         };
@@ -280,6 +357,9 @@
             document.querySelectorAll("[data-i18n]").forEach(element => {
                 element.textContent = text[element.dataset.i18n];
             });
+            document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+                element.placeholder = text[element.dataset.i18nPlaceholder];
+            });
             document.querySelectorAll("[data-language]").forEach(button => {
                 button.setAttribute("aria-pressed", String(button.dataset.language === nextLanguage));
             });
@@ -292,7 +372,7 @@
             const number = document.querySelector("#plan-number");
             const type = document.querySelector("#plan-type");
             const summary = document.querySelector("#plan-summary-text");
-            const quoteLink = document.querySelector("#quote-link");
+            const quoteForm = document.querySelector("#quote-form");
             if (!plan) {
                 name.textContent = text.notFound;
                 name.classList.add("not-found");
@@ -302,7 +382,7 @@
                 document.querySelectorAll(".detail-card, .notice").forEach(element => {
                     element.hidden = true;
                 });
-                quoteLink.hidden = true;
+                quoteForm.hidden = true;
                 return;
             }
 
@@ -310,11 +390,27 @@
             number.textContent = `${text.planNumber}: ${plan.number}`;
             type.textContent = plan.type[nextLanguage];
             summary.textContent = summaries[nextLanguage][parameters.get("plan")];
-            quoteLink.href = `https://wa.me/919234776779?text=${encodeURIComponent(`${text.quoteMessageStart} ${plan.name[nextLanguage]} (${text.planNumber} ${plan.number}). ${text.quoteMessageEnd}`)}`;
         }
 
         document.querySelectorAll("[data-language]").forEach(button => {
             button.addEventListener("click", () => setLanguage(button.dataset.language));
+        });
+        document.querySelector("#quote-form").addEventListener("submit", event => {
+            event.preventDefault();
+            const form = event.currentTarget;
+            const data = new FormData(form);
+            const text = copy[document.documentElement.lang].quoteMessage;
+            const term = data.get("term") || text.noTerm;
+            const amount = new Intl.NumberFormat("en-IN").format(Number(data.get("amount")));
+            const message = [
+                `${text.greeting} ${plan.name[document.documentElement.lang]} (${copy[document.documentElement.lang].planNumber} ${plan.number}).`,
+                `${text.name}: ${String(data.get("customerName")).trim()}`,
+                `${text.age}: ${data.get("age")} ${text.ageUnit}`,
+                `${text.amount}: ₹${amount}`,
+                `${text.term}: ${term}${data.get("term") ? ` ${text.termUnit}` : ""}`,
+                text.closing
+            ].join("\n");
+            window.open(`https://wa.me/919234776779?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
         });
         setLanguage(language);
     </script>

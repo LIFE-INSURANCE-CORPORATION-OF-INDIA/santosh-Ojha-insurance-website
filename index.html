@@ -32,7 +32,7 @@
         html { scroll-behavior: smooth; }
         body { margin: 0; line-height: 1.6; background: var(--background); }
         a { color: inherit; text-decoration: none; }
-        a:focus-visible { outline: 3px solid #ffbf47; outline-offset: 3px; }
+        a:focus-visible, button:focus-visible { outline: 3px solid #ffbf47; outline-offset: 3px; }
 
         .hero {
             position: relative;
@@ -58,6 +58,28 @@
             z-index: 1;
             width: min(1120px, 100%);
             margin: 0 auto;
+        }
+        .language-switch {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        .language-button {
+            min-height: 40px;
+            padding: 7px 14px;
+            border: 1px solid rgb(255 255 255 / 55%);
+            border-radius: 999px;
+            color: #fff;
+            background: rgb(255 255 255 / 8%);
+            font: inherit;
+            font-size: .88rem;
+            font-weight: 750;
+            cursor: pointer;
+        }
+        .language-button[aria-pressed="true"] {
+            color: var(--navy);
+            background: #fff;
         }
         .eyebrow {
             display: inline-flex;
@@ -330,132 +352,265 @@
 <body>
     <header class="hero">
         <div class="hero-inner">
-            <section class="advisor-card" aria-label="Chief advisor details">
-                <div class="advisor-avatar" aria-label="Santosh Ojha profile portrait">
-                    <img src="assets/santosh-ojha-avatar.svg" alt="Illustrated portrait of Santosh Ojha">
+            <div class="language-switch" role="group" aria-label="Choose language" data-i18n-aria="chooseLanguage">
+                <button class="language-button" type="button" lang="en" data-language="en" aria-pressed="true">English</button>
+                <button class="language-button" type="button" lang="hi" data-language="hi" aria-pressed="false">हिन्दी</button>
+            </div>
+            <section class="advisor-card" aria-label="Chief advisor details" data-i18n-aria="advisorDetails">
+                <div class="advisor-avatar" aria-label="Santosh Ojha profile portrait" data-i18n-aria="portrait">
+                    <img src="assets/santosh-ojha-avatar.svg" alt="Illustrated portrait of Santosh Ojha" data-i18n-alt="portrait">
                 </div>
                 <div>
-                    <div class="advisor-brand"><span class="lic-mark">LIC</span> Life Insurance Corporation of India</div>
-                    <h2>Chief Advisor: Santosh Kumar Ojha</h2>
-                    <p class="advisor-role">Insurance Advisor</p>
+                    <div class="advisor-brand"><span class="lic-mark">LIC</span> <span data-i18n="licName">Life Insurance Corporation of India</span></div>
+                    <h2 data-i18n="advisorName">Chief Advisor: Santosh Kumar Ojha</h2>
+                    <p class="advisor-role" data-i18n="advisorRole">Insurance Advisor</p>
                     <dl class="advisor-details">
-                        <dt>Mobile</dt>
+                        <dt data-i18n="mobile">Mobile</dt>
                         <dd><a href="tel:+919234776779">9234776779</a></dd>
-                        <dt>Alternate Number</dt>
+                        <dt data-i18n="alternateNumber">Alternate Number</dt>
                         <dd><a href="tel:+916206574744">6206574744</a></dd>
-                        <dt>Office</dt>
+                        <dt data-i18n="office">Office</dt>
                         <dd>Ramnagar Main Colony, Near Gorya Baba Mode, Chandwa, Arrah</dd>
-                        <dt>Office Hours</dt>
+                        <dt data-i18n="officeHours">Office Hours</dt>
                         <dd class="status-badge">
                             <span class="status-dot" aria-hidden="true"></span>
-                            <span class="office-status">Checking hours...</span>
-                            <span>· 9:00 AM – 9:00 PM</span>
+                            <span class="office-status" data-i18n="checkingHours">Checking hours...</span>
+                            <span data-i18n="hours">· 9:00 AM – 9:00 PM</span>
                         </dd>
                     </dl>
                 </div>
             </section>
-            <h1>Secure every <span>tomorrow.</span></h1>
-            <p class="hero-subtitle">Simple, transparent insurance guidance for you and your family - with the right coverage for every stage of life.</p>
-            <nav class="actions" aria-label="Contact options">
-                <a class="button button-call" href="tel:+919234776779">📞 Call 9234776779</a>
-                <a class="button button-whatsapp"
-                   href="https://wa.me/919234776779?text=Hello%20Santosh%2C%20I%20want%20information%20about%20an%20insurance%20policy."
-                   target="_blank" rel="noopener noreferrer">💬 Chat on WhatsApp</a>
+            <h1><span data-i18n="heroTitle">Secure every</span> <span data-i18n="heroTitleEnd">tomorrow.</span></h1>
+            <p class="hero-subtitle" data-i18n="heroSubtitle">Simple, transparent insurance guidance for you and your family - with the right coverage for every stage of life.</p>
+            <nav class="actions" aria-label="Contact options" data-i18n-aria="contactOptions">
+                <a class="button button-call" href="tel:+919234776779" data-i18n="callButton">📞 Call 9234776779</a>
+                <a class="button button-whatsapp" href="https://wa.me/919234776779" data-whatsapp-message="general" target="_blank" rel="noopener noreferrer" data-i18n="whatsappButton">💬 Chat on WhatsApp</a>
             </nav>
         </div>
     </header>
 
     <main>
         <div class="section-heading">
-            <h2>Insurance Solutions</h2>
-            <p>Protection for what matters most</p>
+            <h2 data-i18n="solutionsTitle">Insurance Solutions</h2>
+            <p data-i18n="solutionsSubtitle">Protection for what matters most</p>
         </div>
-        <section class="grid" aria-label="Insurance solutions">
+        <section class="grid" aria-label="Insurance solutions" data-i18n-aria="solutionsTitle">
             <article class="card">
                 <div class="card-art" aria-hidden="true">✚</div>
                 <div class="card-body">
-                    <h3>Health Insurance</h3>
+                    <h3 data-i18n="healthTitle">Health Insurance</h3>
                     <ul>
-                        <li>Cashless treatment at eligible hospitals, subject to policy terms.</li>
-                        <li>Pre- and post-hospitalization cover, as available in the plan.</li>
-                        <li>Tax benefits may apply under applicable provisions.</li>
+                        <li data-i18n="healthPoint1">Cashless treatment at eligible hospitals, subject to policy terms.</li>
+                        <li data-i18n="healthPoint2">Pre- and post-hospitalization cover, as available in the plan.</li>
+                        <li data-i18n="healthPoint3">Tax benefits may apply under applicable provisions.</li>
                     </ul>
-                    <a class="button button-whatsapp"
-                       href="https://wa.me/919234776779?text=Hello%20Santosh%2C%20I%20need%20information%20about%20health%20insurance."
-                       target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+                    <a class="button button-whatsapp" href="https://wa.me/919234776779" data-whatsapp-message="health" target="_blank" rel="noopener noreferrer" data-i18n="askWhatsapp">Ask on WhatsApp</a>
                 </div>
             </article>
 
             <article class="card">
                 <div class="card-art motor" aria-hidden="true">🚗</div>
                 <div class="card-body">
-                    <h3>Car Insurance</h3>
+                    <h3 data-i18n="carTitle">Car Insurance</h3>
                     <ul>
-                        <li>Protection against accidents, theft and natural calamities.</li>
-                        <li>Cashless garage options through the insurer's network.</li>
-                        <li>Third-party, own-damage and zero-depreciation options may be available.</li>
+                        <li data-i18n="carPoint1">Protection against accidents, theft and natural calamities.</li>
+                        <li data-i18n="carPoint2">Cashless garage options through the insurer's network.</li>
+                        <li data-i18n="carPoint3">Third-party, own-damage and zero-depreciation options may be available.</li>
                     </ul>
-                    <a class="button button-whatsapp"
-                       href="https://wa.me/919234776779?text=Hello%20Santosh%2C%20I%20need%20information%20about%20car%20insurance."
-                       target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+                    <a class="button button-whatsapp" href="https://wa.me/919234776779" data-whatsapp-message="car" target="_blank" rel="noopener noreferrer" data-i18n="askWhatsapp">Ask on WhatsApp</a>
                 </div>
             </article>
 
             <article class="card">
                 <div class="card-art bike" aria-hidden="true">🏍️</div>
                 <div class="card-body">
-                    <h3>Bike Insurance</h3>
+                    <h3 data-i18n="bikeTitle">Bike Insurance</h3>
                     <ul>
-                        <li>Third-party and own-damage cover options.</li>
-                        <li>Guidance on legal and policy requirements.</li>
-                        <li>Theft and damage claims, subject to policy terms and approval.</li>
+                        <li data-i18n="bikePoint1">Third-party and own-damage cover options.</li>
+                        <li data-i18n="bikePoint2">Guidance on legal and policy requirements.</li>
+                        <li data-i18n="bikePoint3">Theft and damage claims, subject to policy terms and approval.</li>
                     </ul>
-                    <a class="button button-whatsapp"
-                       href="https://wa.me/919234776779?text=Hello%20Santosh%2C%20I%20need%20information%20about%20bike%20insurance."
-                       target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+                    <a class="button button-whatsapp" href="https://wa.me/919234776779" data-whatsapp-message="bike" target="_blank" rel="noopener noreferrer" data-i18n="askWhatsapp">Ask on WhatsApp</a>
                 </div>
             </article>
 
             <article class="card">
                 <div class="card-art life" aria-hidden="true">♥</div>
                 <div class="card-body">
-                    <h3>Life Insurance</h3>
+                    <h3 data-i18n="lifeTitle">Life Insurance</h3>
                     <ul>
-                        <li>Financial protection for your family, based on the selected plan.</li>
-                        <li>Life cover options matched to eligibility and policy terms.</li>
-                        <li>Savings and investment options depend on plan conditions.</li>
+                        <li data-i18n="lifePoint1">Financial protection for your family, based on the selected plan.</li>
+                        <li data-i18n="lifePoint2">Life cover options matched to eligibility and policy terms.</li>
+                        <li data-i18n="lifePoint3">Savings and investment options depend on plan conditions.</li>
                     </ul>
-                    <a class="button button-whatsapp"
-                       href="https://wa.me/919234776779?text=Hello%20Santosh%2C%20I%20need%20information%20about%20life%20insurance."
-                       target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+                    <a class="button button-whatsapp" href="https://wa.me/919234776779" data-whatsapp-message="life" target="_blank" rel="noopener noreferrer" data-i18n="askWhatsapp">Ask on WhatsApp</a>
                 </div>
             </article>
         </section>
-        <section class="office" aria-label="Office address">
+        <section class="office" aria-label="Office address" data-i18n-aria="office">
             <div>
-                <p class="office-label">Visit the office</p>
+                <p class="office-label" data-i18n="visitOffice">Visit the office</p>
                 <address>Ramnagar Main Colony, Near Gorya Baba Mode, Chandwa, Arrah</address>
                 <p class="status-badge" style="margin: 10px 0 0; font-weight: 800;">
                     <span class="status-dot" aria-hidden="true"></span>
-                    <span class="office-status">Checking hours...</span>
-                    <span>· 9:00 AM – 9:00 PM</span>
+                    <span class="office-status" data-i18n="checkingHours">Checking hours...</span>
+                    <span data-i18n="hours">· 9:00 AM – 9:00 PM</span>
                 </p>
             </div>
-            <a class="button button-call" href="tel:+919234776779">📞 9234776779</a>
+            <a class="button button-call" href="tel:+919234776779" data-i18n="officeCallButton">📞 9234776779</a>
         </section>
-        <p class="disclaimer">Insurance benefits, eligibility and claims are subject to policy terms and conditions.</p>
+        <p class="disclaimer" data-i18n="disclaimer">Insurance benefits, eligibility and claims are subject to policy terms and conditions.</p>
     </main>
 
-    <a class="button button-whatsapp floating-whatsapp"
-       href="https://wa.me/919234776779?text=Hello%20Santosh%2C%20I%20want%20information%20about%20insurance."
-       target="_blank" rel="noopener noreferrer" aria-label="Chat with Santosh Ojha on WhatsApp">
-        💬 WhatsApp
+    <a class="button button-whatsapp floating-whatsapp" href="https://wa.me/919234776779" data-whatsapp-message="general" target="_blank" rel="noopener noreferrer" aria-label="Chat with Santosh Ojha on WhatsApp" data-i18n-aria="whatsappAria">
+        <span data-i18n="floatingWhatsapp">💬 WhatsApp</span>
     </a>
 
     <footer>
         <p>© 2026 Santosh Ojha | <a href="tel:+919234776779">+91 9234776779</a></p>
     </footer>
     <script>
+        const translations = {
+            en: {
+                pageTitle: "Santosh Ojha | Insurance Advisor",
+                description: "Santosh Ojha - trusted insurance guidance for health, motor and life insurance.",
+                chooseLanguage: "Choose language",
+                advisorDetails: "Chief advisor details",
+                portrait: "Illustrated portrait of Santosh Ojha",
+                licName: "Life Insurance Corporation of India",
+                advisorName: "Chief Advisor: Santosh Kumar Ojha",
+                advisorRole: "Insurance Advisor",
+                mobile: "Mobile",
+                alternateNumber: "Alternate Number",
+                office: "Office",
+                officeHours: "Office Hours",
+                checkingHours: "Checking hours...",
+                hours: "· 9:00 AM – 9:00 PM",
+                heroTitle: "Secure every",
+                heroTitleEnd: "tomorrow.",
+                heroSubtitle: "Simple, transparent insurance guidance for you and your family - with the right coverage for every stage of life.",
+                contactOptions: "Contact options",
+                callButton: "📞 Call 9234776779",
+                whatsappButton: "💬 Chat on WhatsApp",
+                solutionsTitle: "Insurance Solutions",
+                solutionsSubtitle: "Protection for what matters most",
+                healthTitle: "Health Insurance",
+                healthPoint1: "Cashless treatment at eligible hospitals, subject to policy terms.",
+                healthPoint2: "Pre- and post-hospitalization cover, as available in the plan.",
+                healthPoint3: "Tax benefits may apply under applicable provisions.",
+                askWhatsapp: "Ask on WhatsApp",
+                carTitle: "Car Insurance",
+                carPoint1: "Protection against accidents, theft and natural calamities.",
+                carPoint2: "Cashless garage options through the insurer's network.",
+                carPoint3: "Third-party, own-damage and zero-depreciation options may be available.",
+                bikeTitle: "Bike Insurance",
+                bikePoint1: "Third-party and own-damage cover options.",
+                bikePoint2: "Guidance on legal and policy requirements.",
+                bikePoint3: "Theft and damage claims, subject to policy terms and approval.",
+                lifeTitle: "Life Insurance",
+                lifePoint1: "Financial protection for your family, based on the selected plan.",
+                lifePoint2: "Life cover options matched to eligibility and policy terms.",
+                lifePoint3: "Savings and investment options depend on plan conditions.",
+                visitOffice: "Visit the office",
+                officeCallButton: "📞 9234776779",
+                disclaimer: "Insurance benefits, eligibility and claims are subject to policy terms and conditions.",
+                whatsappAria: "Chat with Santosh Ojha on WhatsApp",
+                floatingWhatsapp: "💬 WhatsApp",
+                openStatus: "Open now",
+                closedStatus: "Closed now",
+                whatsappMessages: {
+                    general: "Hello Santosh, I want information about insurance.",
+                    health: "Hello Santosh, I need information about health insurance.",
+                    car: "Hello Santosh, I need information about car insurance.",
+                    bike: "Hello Santosh, I need information about bike insurance.",
+                    life: "Hello Santosh, I need information about life insurance."
+                }
+            },
+            hi: {
+                pageTitle: "संतोष ओझा | बीमा सलाहकार",
+                description: "संतोष ओझा से स्वास्थ्य, वाहन और जीवन बीमा के लिए भरोसेमंद मार्गदर्शन।",
+                chooseLanguage: "भाषा चुनें",
+                advisorDetails: "मुख्य सलाहकार की जानकारी",
+                portrait: "संतोष ओझा का चित्र",
+                licName: "भारतीय जीवन बीमा निगम",
+                advisorName: "मुख्य सलाहकार: संतोष कुमार ओझा",
+                advisorRole: "बीमा सलाहकार",
+                mobile: "मोबाइल",
+                alternateNumber: "वैकल्पिक नंबर",
+                office: "कार्यालय",
+                officeHours: "कार्यालय का समय",
+                checkingHours: "समय जाँचा जा रहा है...",
+                hours: "· सुबह 9:00 से रात 9:00 बजे तक",
+                heroTitle: "हर कल को",
+                heroTitleEnd: "सुरक्षित बनाएँ।",
+                heroSubtitle: "आपके और आपके परिवार के लिए सरल, पारदर्शी बीमा मार्गदर्शन—जीवन के हर पड़ाव पर सही सुरक्षा के साथ।",
+                contactOptions: "संपर्क विकल्प",
+                callButton: "📞 कॉल करें 9234776779",
+                whatsappButton: "💬 WhatsApp पर चैट करें",
+                solutionsTitle: "बीमा समाधान",
+                solutionsSubtitle: "आपकी सबसे अनमोल चीज़ों की सुरक्षा",
+                healthTitle: "स्वास्थ्य बीमा",
+                healthPoint1: "पॉलिसी की शर्तों के अधीन, पात्र अस्पतालों में कैशलेस इलाज।",
+                healthPoint2: "प्लान के अनुसार अस्पताल में भर्ती होने से पहले और बाद का कवरेज।",
+                healthPoint3: "लागू प्रावधानों के तहत कर लाभ मिल सकते हैं।",
+                askWhatsapp: "WhatsApp पर पूछें",
+                carTitle: "कार बीमा",
+                carPoint1: "दुर्घटना, चोरी और प्राकृतिक आपदाओं से सुरक्षा।",
+                carPoint2: "बीमा कंपनी के नेटवर्क में कैशलेस गैरेज की सुविधा।",
+                carPoint3: "थर्ड-पार्टी, स्वयं की क्षति और ज़ीरो डेप्रिसिएशन के विकल्प उपलब्ध हो सकते हैं।",
+                bikeTitle: "बाइक बीमा",
+                bikePoint1: "थर्ड-पार्टी और स्वयं की क्षति के कवरेज विकल्प।",
+                bikePoint2: "कानूनी और पॉलिसी संबंधी आवश्यकताओं पर मार्गदर्शन।",
+                bikePoint3: "चोरी और क्षति के दावे पॉलिसी की शर्तों और मंज़ूरी के अधीन हैं।",
+                lifeTitle: "जीवन बीमा",
+                lifePoint1: "चुने गए प्लान के अनुसार आपके परिवार के लिए आर्थिक सुरक्षा।",
+                lifePoint2: "पात्रता और पॉलिसी की शर्तों के अनुसार जीवन बीमा कवरेज।",
+                lifePoint3: "बचत और निवेश के विकल्प प्लान की शर्तों पर निर्भर हैं।",
+                visitOffice: "कार्यालय आएँ",
+                officeCallButton: "📞 9234776779",
+                disclaimer: "बीमा लाभ, पात्रता और दावे पॉलिसी की शर्तों के अधीन हैं।",
+                whatsappAria: "संतोष ओझा से WhatsApp पर चैट करें",
+                floatingWhatsapp: "💬 WhatsApp",
+                openStatus: "अभी खुला है",
+                closedStatus: "अभी बंद है",
+                whatsappMessages: {
+                    general: "नमस्ते संतोष जी, मुझे बीमा के बारे में जानकारी चाहिए।",
+                    health: "नमस्ते संतोष जी, मुझे स्वास्थ्य बीमा के बारे में जानकारी चाहिए।",
+                    car: "नमस्ते संतोष जी, मुझे कार बीमा के बारे में जानकारी चाहिए।",
+                    bike: "नमस्ते संतोष जी, मुझे बाइक बीमा के बारे में जानकारी चाहिए।",
+                    life: "नमस्ते संतोष जी, मुझे जीवन बीमा के बारे में जानकारी चाहिए।"
+                }
+            }
+        };
+        let currentLanguage = "en";
+
+        function setLanguage(language) {
+            currentLanguage = language;
+            const text = translations[language];
+            document.documentElement.lang = language;
+            document.title = text.pageTitle;
+            document.querySelector('meta[name="description"]').content = text.description;
+
+            document.querySelectorAll("[data-i18n]").forEach(element => {
+                element.textContent = text[element.dataset.i18n];
+            });
+            document.querySelectorAll("[data-i18n-aria]").forEach(element => {
+                element.setAttribute("aria-label", text[element.dataset.i18nAria]);
+            });
+            document.querySelectorAll("[data-i18n-alt]").forEach(element => {
+                element.alt = text[element.dataset.i18nAlt];
+            });
+            document.querySelectorAll("[data-whatsapp-message]").forEach(link => {
+                const message = text.whatsappMessages[link.dataset.whatsappMessage];
+                link.href = `https://wa.me/919234776779?text=${encodeURIComponent(message)}`;
+            });
+            document.querySelectorAll("[data-language]").forEach(button => {
+                button.setAttribute("aria-pressed", String(button.dataset.language === language));
+            });
+
+            updateOfficeStatus();
+        }
+
         function updateOfficeStatus() {
             const now = new Intl.DateTimeFormat("en-IN", {
                 timeZone: "Asia/Kolkata",
@@ -469,11 +624,16 @@
                 dot.classList.toggle("open", isOpen);
             });
             document.querySelectorAll(".office-status").forEach(status => {
-                status.textContent = isOpen ? "Open now" : "Closed now";
+                status.textContent = isOpen
+                    ? translations[currentLanguage].openStatus
+                    : translations[currentLanguage].closedStatus;
             });
         }
 
-        updateOfficeStatus();
+        document.querySelectorAll("[data-language]").forEach(button => {
+            button.addEventListener("click", () => setLanguage(button.dataset.language));
+        });
+        setLanguage(currentLanguage);
         window.setInterval(updateOfficeStatus, 60000);
     </script>
 </body>

@@ -10,6 +10,8 @@
     </linearGradient>
   </defs>
   <rect width="320" height="320" rx="48" fill="url(#bg)"/>
+  <circle cx="264" cy="56" r="38" fill="#f7d64a"/>
+  <text x="264" y="64" text-anchor="middle" fill="#071a33" font-family="Arial,sans-serif" font-size="21" font-weight="900">LIC</text>
   <circle cx="160" cy="132" r="72" fill="#d6a47a"/>
   <path d="M88 132c0-58 30-92 72-92 43 0 73 34 73 92-24-7-42-25-53-49-19 30-49 42-92 49z" fill="#20283a"/>
   <path d="M104 134c4 55 25 87 56 87 32 0 53-32 56-87-10 15-29 24-56 24-26 0-46-9-56-24z" fill="#d6a47a"/>

@@ -268,6 +268,42 @@
         .section-heading h2 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.35rem); letter-spacing: -.04em; }
         .section-heading p { margin: 0 0 4px; color: var(--muted); }
         .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+        .policy-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            counter-reset: policy;
+        }
+        .policy-list li {
+            position: relative;
+            display: flex;
+            min-height: 64px;
+            align-items: center;
+            padding: 14px 18px 14px 60px;
+            border: 1px solid #e5eaf1;
+            border-radius: 14px;
+            background: var(--surface);
+            box-shadow: 0 8px 22px rgb(17 38 71 / 5%);
+            font-weight: 700;
+        }
+        .policy-list li::before {
+            position: absolute;
+            left: 16px;
+            display: grid;
+            width: 28px;
+            height: 28px;
+            place-items: center;
+            border-radius: 50%;
+            color: #fff;
+            background: var(--blue);
+            content: counter(policy);
+            counter-increment: policy;
+            font-size: .82rem;
+        }
+        .policy-note { margin: 14px 0 0; color: var(--muted); font-size: .9rem; }
         .card {
             display: flex;
             flex-direction: column;
@@ -344,6 +380,7 @@
             .callback-field p { grid-column: auto; }
             .section-heading { align-items: start; flex-direction: column; gap: 4px; margin-top: 44px; }
             .grid { grid-template-columns: 1fr; }
+            .policy-list { grid-template-columns: 1fr; }
             .card-art { height: 210px; }
             .office { grid-template-columns: 1fr; }
             .office .button { width: 100%; }
@@ -471,6 +508,35 @@
                 </div>
             </article>
         </section>
+        <section class="policy-section" aria-label="LIC plan names and numbers" data-i18n-aria="policyHeading">
+            <div class="section-heading">
+                <h2 data-i18n="policyHeading">LIC Plans — Names and Plan Numbers</h2>
+                <p data-i18n="policySubtitle">A list of 20 plans</p>
+            </div>
+            <ol class="policy-list">
+                <li data-i18n="policy1">LIC Jeevan Labh (Plan No. 736)</li>
+                <li data-i18n="policy2">LIC New Jeevan Anand (Plan No. 715)</li>
+                <li data-i18n="policy3">LIC Jeevan Lakshya (Plan No. 733)</li>
+                <li data-i18n="policy4">LIC Jeevan Utsav (Plan No. 771)</li>
+                <li data-i18n="policy5">LIC Jeevan Umang (Plan No. 745)</li>
+                <li data-i18n="policy6">LIC Amritbaal — Child Plan (Plan No. 774)</li>
+                <li data-i18n="policy7">LIC Jeevan Tarun — Child Plan (Plan No. 734)</li>
+                <li data-i18n="policy8">LIC New Children's Money Back Plan (Plan No. 732)</li>
+                <li data-i18n="policy9">LIC New Money Back Plan — 20 and 25 years (Plan Nos. 720 / 721)</li>
+                <li data-i18n="policy10">LIC Bima Shree (Plan No. 748)</li>
+                <li data-i18n="policy11">LIC New Jeevan Shanti — Pension (Plan No. 758)</li>
+                <li data-i18n="policy12">LIC Jeevan Akshay-VII — Immediate Pension (Plan No. 857)</li>
+                <li data-i18n="policy13">LIC Saral Pension (Plan No. 862)</li>
+                <li data-i18n="policy14">LIC New Bima Jyoti (Plan No. 890)</li>
+                <li data-i18n="policy15">LIC Jeevan Azad (Plan No. 768)</li>
+                <li data-i18n="policy16">LIC Single Premium Endowment Plan (Plan No. 717)</li>
+                <li data-i18n="policy17">LIC Saral Jeevan Bima / New Tech Term (Plan Nos. 859 / 954)</li>
+                <li data-i18n="policy18">LIC Jeevan Kiran (Plan No. 870)</li>
+                <li data-i18n="policy19">LIC Health Shield / Cancer Cover (Plan Nos. 907 / 908)</li>
+                <li data-i18n="policy20">LIC Nivesh Plus / SIIP / Index Plus (Plan Nos. 849 / 852 / 873 — ULIP)</li>
+            </ol>
+            <p class="policy-note" data-i18n="policyNote">Names and numbers are from the advisor-provided list. Availability and terms may change; confirm current details with LIC before choosing a plan.</p>
+        </section>
         <section class="office" aria-label="Office address" data-i18n-aria="office">
             <div>
                 <p class="office-label" data-i18n="visitOffice">Visit the office</p>
@@ -527,6 +593,29 @@
                 callbackNumberMessage: "My callback number is: ",
                 solutionsTitle: "Insurance Solutions",
                 solutionsSubtitle: "Protection for what matters most",
+                policyHeading: "LIC Plans — Names and Plan Numbers",
+                policySubtitle: "A list of 20 plans",
+                policyNote: "Names and numbers are from the advisor-provided list. Availability and terms may change; confirm current details with LIC before choosing a plan.",
+                policy1: "LIC Jeevan Labh (Plan No. 736)",
+                policy2: "LIC New Jeevan Anand (Plan No. 715)",
+                policy3: "LIC Jeevan Lakshya (Plan No. 733)",
+                policy4: "LIC Jeevan Utsav (Plan No. 771)",
+                policy5: "LIC Jeevan Umang (Plan No. 745)",
+                policy6: "LIC Amritbaal — Child Plan (Plan No. 774)",
+                policy7: "LIC Jeevan Tarun — Child Plan (Plan No. 734)",
+                policy8: "LIC New Children's Money Back Plan (Plan No. 732)",
+                policy9: "LIC New Money Back Plan — 20 and 25 years (Plan Nos. 720 / 721)",
+                policy10: "LIC Bima Shree (Plan No. 748)",
+                policy11: "LIC New Jeevan Shanti — Pension (Plan No. 758)",
+                policy12: "LIC Jeevan Akshay-VII — Immediate Pension (Plan No. 857)",
+                policy13: "LIC Saral Pension (Plan No. 862)",
+                policy14: "LIC New Bima Jyoti (Plan No. 890)",
+                policy15: "LIC Jeevan Azad (Plan No. 768)",
+                policy16: "LIC Single Premium Endowment Plan (Plan No. 717)",
+                policy17: "LIC Saral Jeevan Bima / New Tech Term (Plan Nos. 859 / 954)",
+                policy18: "LIC Jeevan Kiran (Plan No. 870)",
+                policy19: "LIC Health Shield / Cancer Cover (Plan Nos. 907 / 908)",
+                policy20: "LIC Nivesh Plus / SIIP / Index Plus (Plan Nos. 849 / 852 / 873 — ULIP)",
                 healthTitle: "Health Insurance",
                 healthPoint1: "Cashless treatment at eligible hospitals, subject to policy terms.",
                 healthPoint2: "Pre- and post-hospitalization cover, as available in the plan.",
@@ -591,6 +680,29 @@
                 callbackNumberMessage: "कॉलबैक के लिए मेरा नंबर है: ",
                 solutionsTitle: "बीमा समाधान",
                 solutionsSubtitle: "आपकी सबसे अनमोल चीज़ों की सुरक्षा",
+                policyHeading: "LIC की बीमा योजनाएँ — नाम और प्लान नंबर",
+                policySubtitle: "20 योजनाओं की सूची",
+                policyNote: "नाम और नंबर सलाहकार द्वारा दी गई सूची के अनुसार हैं। उपलब्धता और शर्तें बदल सकती हैं; योजना चुनने से पहले LIC से मौजूदा जानकारी की पुष्टि करें।",
+                policy1: "LIC जीवन लाभ (Jeevan Labh — Plan No. 736)",
+                policy2: "LIC न्यू जीवन आनंद (New Jeevan Anand — Plan No. 715)",
+                policy3: "LIC जीवन लक्ष्य (Jeevan Lakshya — Plan No. 733)",
+                policy4: "LIC जीवन उत्सव (Jeevan Utsav — Plan No. 771)",
+                policy5: "LIC जीवन उमंग (Jeevan Umang — Plan No. 745)",
+                policy6: "LIC अमृतबाल (Amritbaal) — बाल योजना (Plan No. 774)",
+                policy7: "LIC जीवन तरुण (Jeevan Tarun) — बाल योजना (Plan No. 734)",
+                policy8: "LIC न्यू चिल्ड्रन्स मनी बैक प्लान (New Children's Money Back Plan — Plan No. 732)",
+                policy9: "LIC न्यू मनी बैक प्लान — 20 और 25 वर्ष (Plan Nos. 720 / 721)",
+                policy10: "LIC बीमा श्री (Bima Shree — Plan No. 748)",
+                policy11: "LIC न्यू जीवन शांति (New Jeevan Shanti) — पेंशन (Plan No. 758)",
+                policy12: "LIC जीवन अक्षय-VII (Jeevan Akshay-VII) — तुरंत पेंशन (Plan No. 857)",
+                policy13: "LIC सरल पेंशन (Saral Pension — Plan No. 862)",
+                policy14: "LIC न्यू बीमा ज्योति (New Bima Jyoti — Plan No. 890)",
+                policy15: "LIC जीवन आज़ाद (Jeevan Azad — Plan No. 768)",
+                policy16: "LIC सिंगल प्रीमियम एंडोमेंट प्लान (Single Premium Endowment Plan — Plan No. 717)",
+                policy17: "LIC सरल जीवन बीमा / न्यू टेक टर्म (Saral Jeevan Bima / New Tech Term — Plan Nos. 859 / 954)",
+                policy18: "LIC जीवन किरण (Jeevan Kiran — Plan No. 870)",
+                policy19: "LIC हेल्थ शील्ड / कैंसर कवर (Health Shield / Cancer Cover — Plan Nos. 907 / 908)",
+                policy20: "LIC निवेश प्लस / SIIP / इंडेक्स प्लस (Nivesh Plus / SIIP / Index Plus — Plan Nos. 849 / 852 / 873 — ULIP)",
                 healthTitle: "स्वास्थ्य बीमा",
                 healthPoint1: "पॉलिसी की शर्तों के अधीन, पात्र अस्पतालों में कैशलेस इलाज।",
                 healthPoint2: "प्लान के अनुसार अस्पताल में भर्ती होने से पहले और बाद का कवरेज।",

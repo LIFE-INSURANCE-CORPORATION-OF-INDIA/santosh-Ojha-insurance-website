@@ -8,8 +8,8 @@ A responsive Hindi-language static website for insurance inquiries.
 - Update `index.html` if the contact number or insurance information changes.
 - Add an email contact link only after confirming the correct email address.
 
-## GitHub Pages
+## Publish with GitHub Pages
 
-The site is published from the `main` branch at the repository root. After Pages is enabled, it is available at:
+Enable Pages in the repository settings by selecting **Deploy from a branch**, `main`, and `/ (root)`. Once the deployment completes, the site URL will be:
 
 https://ojhashivesh54-lgtm.github.io/santosh-insurance-website/

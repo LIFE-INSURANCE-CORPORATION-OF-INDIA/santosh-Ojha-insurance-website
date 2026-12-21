@@ -193,6 +193,9 @@
             filter: saturate(1.08) contrast(1.04) brightness(1.02);
         }
         .advisor-photo-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
             padding: 4px 9px;
             border-radius: 6px;
             color: #fff;
@@ -204,6 +207,12 @@
             text-align: center;
             text-transform: uppercase;
             white-space: nowrap;
+        }
+        .verified-check {
+            display: block;
+            width: 18px;
+            height: 18px;
+            flex: 0 0 auto;
         }
         .advisor-brand {
             display: inline-flex;
@@ -235,20 +244,6 @@
             font-weight: 900;
             letter-spacing: -.025em;
             text-wrap: balance;
-        }
-        .advisor-role-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .advisor-license-tag {
-            display: inline-flex;
-            align-items: center;
-            min-height: 22px;
-            padding: 2px 8px;
-            border-radius: 6px;
-            color: #fff;
-            background: linear-gradient(135deg, #1674f5, #0b3f96);
-            box-shadow: 0 4px 12px rgb(18 100 241 / 26%);
-            font-size: .64rem;
-            font-weight: 900;
-            letter-spacing: .06em;
         }
         .advisor-role {
             margin: 3px 0 10px;
@@ -492,15 +487,12 @@
                     <a class="advisor-avatar" href="assets/santosh-ojha-profile.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size photo of Santosh Ojha" data-i18n-aria="openPortrait">
                         <img src="assets/santosh-ojha-profile.jpg?v=2" alt="Photo of Santosh Ojha" data-i18n-alt="portrait">
                     </a>
-                    <span class="advisor-photo-tag" data-i18n="advisorPhotoTag">Insurance Advisor</span>
+                    <span class="advisor-photo-tag"><span data-i18n="advisorPhotoTag">Insurance Advisor</span><svg class="verified-check" viewBox="0 0 20 20" aria-hidden="true"><path fill="#0095f6" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" d="M10 0 12.2 1.5 15 1.2 16.3 3.7 18.8 5 18.5 7.8 20 10 18.5 12.2 18.8 15 16.3 16.3 15 18.8 12.2 18.5 10 20 7.8 18.5 5 18.8 3.7 16.3 1.2 15 1.5 12.2 0 10 1.5 7.8 1.2 5 3.7 3.7 5 1.2 7.8 1.5Z"/><path fill="#fff" d="m8.4 13.8-3.1-3.1 1.4-1.4 1.7 1.7 4.8-4.8 1.4 1.4Z"/></svg></span>
                 </div>
                 <div>
                     <div class="advisor-brand"><span class="lic-mark">LIC</span> <span data-i18n="licName">Life Insurance Corporation of India</span></div>
                     <h2 data-i18n="advisorName">Santosh Kumar Ojha</h2>
-                    <div class="advisor-role-line">
-                        <p class="advisor-role" data-i18n="advisorRole">Chief Insurance Advisor</p>
-                        <span class="advisor-license-tag">LIC</span>
-                    </div>
+                    <p class="advisor-role" data-i18n="advisorRole">Chief Insurance Advisor</p>
                     <dl class="advisor-details">
                         <dt data-i18n="mobile">Mobile</dt>
                         <dd><a href="tel:+919234776779">9234776779</a></dd>

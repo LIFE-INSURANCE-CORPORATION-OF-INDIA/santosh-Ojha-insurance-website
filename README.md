@@ -1,6 +1,6 @@
 # Santosh Ojha - Insurance Advisor
 
-A responsive Hindi-language static website for insurance inquiries.
+A responsive static website for insurance inquiries. English is the default language; Hindi and Bhojpuri are also available.
 
 ## Contact details
 

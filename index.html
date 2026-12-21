@@ -431,7 +431,7 @@
                         <dd class="status-badge">
                             <span class="status-dot" aria-hidden="true"></span>
                             <span class="office-status" data-i18n="checkingHours">Checking hours...</span>
-                            <span data-i18n="hours">· 9:00 AM – 9:00 PM</span>
+                            <span data-i18n="hours">· 9:00 AM – 6:00 PM</span>
                         </dd>
                     </dl>
                 </div>
@@ -546,7 +546,7 @@
                 <p class="status-badge" style="margin: 10px 0 0; font-weight: 800;">
                     <span class="status-dot" aria-hidden="true"></span>
                     <span class="office-status" data-i18n="checkingHours">Checking hours...</span>
-                    <span data-i18n="hours">· 9:00 AM – 9:00 PM</span>
+                    <span data-i18n="hours">· 9:00 AM – 6:00 PM</span>
                 </p>
             </div>
             <a class="button button-call" href="tel:+919234776779" data-i18n="officeCallButton">📞 9234776779</a>
@@ -578,7 +578,7 @@
                 address: "Ramnagar Main Colony, Near Gorya Baba Mode, Chandwa, Arrah",
                 officeHours: "Office Hours",
                 checkingHours: "Checking hours...",
-                hours: "· 9:00 AM – 9:00 PM",
+                hours: "· 9:00 AM – 6:00 PM",
                 heroTitle: "Secure every",
                 heroTitleEnd: "tomorrow.",
                 heroSubtitle: "Simple, transparent insurance guidance for you and your family - with the right coverage for every stage of life.",
@@ -665,7 +665,7 @@
                 address: "रामनगर मेन कॉलोनी, गोरया बाबा मोड़ के पास, चांदवा, आरा",
                 officeHours: "कार्यालय का समय",
                 checkingHours: "समय जाँचा जा रहा है...",
-                hours: "· सुबह 9:00 से रात 9:00 बजे तक",
+                hours: "· सुबह 9:00 से शाम 6:00 बजे तक",
                 heroTitle: "हर कल को",
                 heroTitleEnd: "सुरक्षित बनाएँ।",
                 heroSubtitle: "आपके और आपके परिवार के लिए सरल, पारदर्शी बीमा मार्गदर्शन—जीवन के हर पड़ाव पर सही सुरक्षा के साथ।",
@@ -794,7 +794,7 @@
                 hourCycle: "h23"
             }).formatToParts(new Date());
             const hour = Number(now.find(part => part.type === "hour")?.value ?? 0);
-            const isOpen = hour >= 9 && hour < 21;
+            const isOpen = hour >= 9 && hour < 18;
 
             document.querySelectorAll(".status-dot").forEach(dot => {
                 dot.classList.toggle("open", isOpen);

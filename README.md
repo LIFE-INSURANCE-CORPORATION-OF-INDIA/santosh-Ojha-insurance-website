@@ -7,7 +7,7 @@ A responsive Hindi-language static website for insurance inquiries.
 - Phone and WhatsApp: `+91 9234776779`
 - Alternate number: `+91 6206574744`
 - Office: Ramnagar Main Colony, Near Gorya Baba Mode, Chandwa, Arrah
-- Office Hours: 9:00 AM – 9:00 PM
+- Office Hours: 9:00 AM – 6:00 PM
 - Update `index.html` if the contact number or insurance information changes.
 - Add an email contact link only after confirming the correct email address.
 

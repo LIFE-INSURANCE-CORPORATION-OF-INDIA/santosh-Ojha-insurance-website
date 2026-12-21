@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Santosh Ojha professional portrait">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#70d9c5"/>
+      <stop offset="1" stop-color="#eaf8f5"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#145fd5"/>
+      <stop offset="1" stop-color="#091b38"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="320" rx="48" fill="url(#bg)"/>
+  <circle cx="160" cy="132" r="72" fill="#d6a47a"/>
+  <path d="M88 132c0-58 30-92 72-92 43 0 73 34 73 92-24-7-42-25-53-49-19 30-49 42-92 49z" fill="#20283a"/>
+  <path d="M104 134c4 55 25 87 56 87 32 0 53-32 56-87-10 15-29 24-56 24-26 0-46-9-56-24z" fill="#d6a47a"/>
+  <path d="M74 320c8-73 43-110 86-110 44 0 79 37 86 110z" fill="url(#shirt)"/>
+  <path d="M138 210l22 40 22-40 23 23-45 87-45-87z" fill="#f7fafc"/>
+  <path d="M160 250l15 70h-30z" fill="#2dd4bf"/>
+  <path d="M119 126c12-5 25-5 37 0M164 126c12-5 25-5 37 0" fill="none" stroke="#3b3540" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="137" cy="136" r="4" fill="#28303e"/>
+  <circle cx="183" cy="136" r="4" fill="#28303e"/>
+  <path d="M139 174c13 10 29 10 42 0" fill="none" stroke="#9a5d4c" stroke-width="5" stroke-linecap="round"/>
+</svg>

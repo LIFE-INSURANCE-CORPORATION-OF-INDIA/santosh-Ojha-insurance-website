@@ -116,11 +116,11 @@
             height: 88px;
             border-radius: 14px;
             color: var(--navy);
-            background: linear-gradient(135deg, #79dcca, #fff);
-            font-size: 1.7rem;
-            font-weight: 900;
-            letter-spacing: -.04em;
+            overflow: hidden;
+            background: #79dcca;
+            box-shadow: 0 10px 24px rgb(0 0 0 / 18%);
         }
+        .advisor-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .advisor-card h2 {
             margin: 0;
             font-size: clamp(1.25rem, 3vw, 1.65rem);
@@ -143,6 +143,23 @@
         }
         .advisor-details dt { color: rgb(255 255 255 / 64%); }
         .advisor-details dd { margin: 0; font-weight: 750; }
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            flex: 0 0 9px;
+            border-radius: 50%;
+            background: #ef4444;
+            box-shadow: 0 0 10px rgb(239 68 68 / 50%);
+        }
+        .status-dot.open {
+            background: #22c55e;
+            box-shadow: 0 0 10px rgb(34 197 94 / 55%);
+        }
         .button {
             display: inline-flex;
             align-items: center;
@@ -267,17 +284,25 @@
     <header class="hero">
         <div class="hero-inner">
             <section class="advisor-card" aria-label="Chief advisor details">
-                <div class="advisor-avatar" aria-hidden="true">SO</div>
+                <div class="advisor-avatar" aria-label="Santosh Ojha profile portrait">
+                    <img src="assets/santosh-ojha-avatar.svg" alt="Illustrated portrait of Santosh Ojha">
+                </div>
                 <div>
                     <h2>Chief Advisor: Santosh Kumar Ojha</h2>
                     <p class="advisor-role">Insurance Advisor</p>
                     <dl class="advisor-details">
                         <dt>Mobile</dt>
                         <dd><a href="tel:+919234776779">9234776779</a></dd>
+                        <dt>Call Only</dt>
+                        <dd><a href="tel:+916206574744">6206574744</a></dd>
                         <dt>Office</dt>
                         <dd>Ramnagar Main Colony, Near Gorya Baba Mode, Chandwa, Arrah</dd>
                         <dt>Office Hours</dt>
-                        <dd>Open 9:00 AM – 9:00 PM</dd>
+                        <dd class="status-badge">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span class="office-status">Checking hours...</span>
+                            <span>· 9:00 AM – 9:00 PM</span>
+                        </dd>
                     </dl>
                 </div>
             </section>
@@ -362,6 +387,11 @@
             <div>
                 <p class="office-label">Visit the office</p>
                 <address>Ramnagar Main Colony, Near Gorya Baba Mode, Chandwa, Arrah</address>
+                <p class="status-badge" style="margin: 10px 0 0; font-weight: 800;">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span class="office-status">Checking hours...</span>
+                    <span>· 9:00 AM – 9:00 PM</span>
+                </p>
             </div>
             <a class="button button-call" href="tel:+919234776779">📞 9234776779</a>
         </section>
@@ -377,5 +407,26 @@
     <footer>
         <p>© 2026 Santosh Ojha | <a href="tel:+919234776779">+91 9234776779</a></p>
     </footer>
+    <script>
+        function updateOfficeStatus() {
+            const now = new Intl.DateTimeFormat("en-IN", {
+                timeZone: "Asia/Kolkata",
+                hour: "2-digit",
+                hourCycle: "h23"
+            }).formatToParts(new Date());
+            const hour = Number(now.find(part => part.type === "hour")?.value ?? 0);
+            const isOpen = hour >= 9 && hour < 21;
+
+            document.querySelectorAll(".status-dot").forEach(dot => {
+                dot.classList.toggle("open", isOpen);
+            });
+            document.querySelectorAll(".office-status").forEach(status => {
+                status.textContent = isOpen ? "Open now" : "Closed now";
+            });
+        }
+
+        updateOfficeStatus();
+        window.setInterval(updateOfficeStatus, 60000);
+    </script>
 </body>
 </html>

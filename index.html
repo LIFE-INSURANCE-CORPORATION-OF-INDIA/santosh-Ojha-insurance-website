@@ -303,6 +303,8 @@
             counter-increment: policy;
             font-size: .82rem;
         }
+        .policy-list a { display: block; width: 100%; }
+        .policy-list li:hover { border-color: rgb(18 100 241 / 35%); }
         .policy-note { margin: 14px 0 0; color: var(--muted); font-size: .9rem; }
         .card {
             display: flex;
@@ -508,32 +510,32 @@
                 </div>
             </article>
         </section>
-        <section class="policy-section" aria-label="LIC plan names and numbers" data-i18n-aria="policyHeading">
+        <section id="lic-plans" class="policy-section" aria-label="LIC plan names and numbers" data-i18n-aria="policyHeading">
             <div class="section-heading">
                 <h2 data-i18n="policyHeading">LIC Plans — Names and Plan Numbers</h2>
                 <p data-i18n="policySubtitle">A list of 20 plans</p>
             </div>
             <ol class="policy-list">
-                <li data-i18n="policy1">LIC Jeevan Labh (Plan No. 736)</li>
-                <li data-i18n="policy2">LIC New Jeevan Anand (Plan No. 715)</li>
-                <li data-i18n="policy3">LIC Jeevan Lakshya (Plan No. 733)</li>
-                <li data-i18n="policy4">LIC Jeevan Utsav (Plan No. 771)</li>
-                <li data-i18n="policy5">LIC Jeevan Umang (Plan No. 745)</li>
-                <li data-i18n="policy6">LIC Amritbaal — Child Plan (Plan No. 774)</li>
-                <li data-i18n="policy7">LIC Jeevan Tarun — Child Plan (Plan No. 734)</li>
-                <li data-i18n="policy8">LIC New Children's Money Back Plan (Plan No. 732)</li>
-                <li data-i18n="policy9">LIC New Money Back Plan — 20 and 25 years (Plan Nos. 720 / 721)</li>
-                <li data-i18n="policy10">LIC Bima Shree (Plan No. 748)</li>
-                <li data-i18n="policy11">LIC New Jeevan Shanti — Pension (Plan No. 758)</li>
-                <li data-i18n="policy12">LIC Jeevan Akshay-VII — Immediate Pension (Plan No. 857)</li>
-                <li data-i18n="policy13">LIC Saral Pension (Plan No. 862)</li>
-                <li data-i18n="policy14">LIC New Bima Jyoti (Plan No. 890)</li>
-                <li data-i18n="policy15">LIC Jeevan Azad (Plan No. 768)</li>
-                <li data-i18n="policy16">LIC Single Premium Endowment Plan (Plan No. 717)</li>
-                <li data-i18n="policy17">LIC Saral Jeevan Bima / New Tech Term (Plan Nos. 859 / 954)</li>
-                <li data-i18n="policy18">LIC Jeevan Kiran (Plan No. 870)</li>
-                <li data-i18n="policy19">LIC Health Shield / Cancer Cover (Plan Nos. 907 / 908)</li>
-                <li data-i18n="policy20">LIC Nivesh Plus / SIIP / Index Plus (Plan Nos. 849 / 852 / 873 — ULIP)</li>
+                <li><a href="plan.html?plan=1" data-policy-id="1" data-i18n="policy1">LIC Jeevan Labh (Plan No. 736)</a></li>
+                <li><a href="plan.html?plan=2" data-policy-id="2" data-i18n="policy2">LIC New Jeevan Anand (Plan No. 715)</a></li>
+                <li><a href="plan.html?plan=3" data-policy-id="3" data-i18n="policy3">LIC Jeevan Lakshya (Plan No. 733)</a></li>
+                <li><a href="plan.html?plan=4" data-policy-id="4" data-i18n="policy4">LIC Jeevan Utsav (Plan No. 771)</a></li>
+                <li><a href="plan.html?plan=5" data-policy-id="5" data-i18n="policy5">LIC Jeevan Umang (Plan No. 745)</a></li>
+                <li><a href="plan.html?plan=6" data-policy-id="6" data-i18n="policy6">LIC Amritbaal — Child Plan (Plan No. 774)</a></li>
+                <li><a href="plan.html?plan=7" data-policy-id="7" data-i18n="policy7">LIC Jeevan Tarun — Child Plan (Plan No. 734)</a></li>
+                <li><a href="plan.html?plan=8" data-policy-id="8" data-i18n="policy8">LIC New Children's Money Back Plan (Plan No. 732)</a></li>
+                <li><a href="plan.html?plan=9" data-policy-id="9" data-i18n="policy9">LIC New Money Back Plan — 20 and 25 years (Plan Nos. 720 / 721)</a></li>
+                <li><a href="plan.html?plan=10" data-policy-id="10" data-i18n="policy10">LIC Bima Shree (Plan No. 748)</a></li>
+                <li><a href="plan.html?plan=11" data-policy-id="11" data-i18n="policy11">LIC New Jeevan Shanti — Pension (Plan No. 758)</a></li>
+                <li><a href="plan.html?plan=12" data-policy-id="12" data-i18n="policy12">LIC Jeevan Akshay-VII — Immediate Pension (Plan No. 857)</a></li>
+                <li><a href="plan.html?plan=13" data-policy-id="13" data-i18n="policy13">LIC Saral Pension (Plan No. 862)</a></li>
+                <li><a href="plan.html?plan=14" data-policy-id="14" data-i18n="policy14">LIC New Bima Jyoti (Plan No. 890)</a></li>
+                <li><a href="plan.html?plan=15" data-policy-id="15" data-i18n="policy15">LIC Jeevan Azad (Plan No. 768)</a></li>
+                <li><a href="plan.html?plan=16" data-policy-id="16" data-i18n="policy16">LIC Single Premium Endowment Plan (Plan No. 717)</a></li>
+                <li><a href="plan.html?plan=17" data-policy-id="17" data-i18n="policy17">LIC Saral Jeevan Bima / New Tech Term (Plan Nos. 859 / 954)</a></li>
+                <li><a href="plan.html?plan=18" data-policy-id="18" data-i18n="policy18">LIC Jeevan Kiran (Plan No. 870)</a></li>
+                <li><a href="plan.html?plan=19" data-policy-id="19" data-i18n="policy19">LIC Health Shield / Cancer Cover (Plan Nos. 907 / 908)</a></li>
+                <li><a href="plan.html?plan=20" data-policy-id="20" data-i18n="policy20">LIC Nivesh Plus / SIIP / Index Plus (Plan Nos. 849 / 852 / 873 — ULIP)</a></li>
             </ol>
             <p class="policy-note" data-i18n="policyNote">Names and numbers are from the advisor-provided list. Availability and terms may change; confirm current details with LIC before choosing a plan.</p>
         </section>
@@ -736,7 +738,7 @@
                 }
             }
         };
-        let currentLanguage = "en";
+        let currentLanguage = new URLSearchParams(window.location.search).get("lang") === "hi" ? "hi" : "en";
         let callbackNumberForMessage = "";
         let callbackStatusKey = "";
 
@@ -761,6 +763,9 @@
 
             document.querySelectorAll("[data-i18n]").forEach(element => {
                 element.textContent = text[element.dataset.i18n];
+            });
+            document.querySelectorAll("[data-policy-id]").forEach(link => {
+                link.href = `plan.html?plan=${link.dataset.policyId}&lang=${language}`;
             });
             document.querySelectorAll("[data-i18n-aria]").forEach(element => {
                 element.setAttribute("aria-label", text[element.dataset.i18nAria]);

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Plan information and a personalized LIC quote request for Santosh Ojha's insurance website.">
+    <link rel="canonical" href="https://Life-Insurance-Corporation-of-India.github.io/santosh-Ojha-insurance-website/plan.html">
+    <meta name="theme-color" content="#071a33">
+    <title>LIC Plan Details | Santosh Ojha</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --navy: #071a33;
+            --blue: #1264f1;
+            --ink: #10203a;
+            --muted: #64748b;
+            --surface: #fff;
+            --background: #f4f7fb;
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            color: var(--ink);
+            background: var(--background);
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; line-height: 1.6; background: var(--background); }
+        a { color: inherit; text-decoration: none; }
+        a:focus-visible, button:focus-visible { outline: 3px solid #ffbf47; outline-offset: 3px; }
+        .site-header { padding: 18px 20px; color: #fff; background: var(--navy); }
+        .topbar {
+            display: flex;
+            width: min(960px, 100%);
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 0 auto;
+        }
+        .back-link { font-weight: 750; }
+        .language-switch { display: flex; gap: 8px; }
+        .language-button {
+            min-height: 40px;
+            padding: 7px 14px;
+            border: 1px solid rgb(255 255 255 / 55%);
+            border-radius: 999px;
+            color: #fff;
+            background: rgb(255 255 255 / 8%);
+            font: inherit;
+            font-size: .88rem;
+            font-weight: 750;
+            cursor: pointer;
+        }
+        .language-button[aria-pressed="true"] { color: var(--navy); background: #fff; }
+        main { width: min(960px, calc(100% - 32px)); margin: 42px auto 64px; }
+        .plan-hero {
+            margin-bottom: 24px;
+            padding: clamp(24px, 5vw, 42px);
+            border-radius: 20px;
+            color: #fff;
+            background: linear-gradient(135deg, #071a33, #1264f1);
+        }
+        .eyebrow {
+            margin: 0 0 8px;
+            color: #a6f0e2;
+            font-size: .8rem;
+            font-weight: 850;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+        h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.12; }
+        .plan-number { margin: 12px 0 0; color: rgb(255 255 255 / 85%); font-weight: 750; }
+        .plan-type { margin: 8px 0 0; color: rgb(255 255 255 / 85%); }
+        .detail-card {
+            margin-top: 18px;
+            padding: clamp(20px, 4vw, 30px);
+            border: 1px solid #e5eaf1;
+            border-radius: 18px;
+            background: var(--surface);
+            box-shadow: 0 12px 35px rgb(17 38 71 / 6%);
+        }
+        .detail-card h2 { margin: 0 0 10px; font-size: clamp(1.3rem, 4vw, 1.75rem); }
+        .detail-card p { margin: 0; color: var(--muted); }
+        .detail-card ul { margin: 14px 0 0; padding-left: 22px; color: var(--muted); }
+        .detail-card li + li { margin-top: 8px; }
+        .notice {
+            margin: 18px 0;
+            padding: 14px 16px;
+            border-left: 4px solid var(--blue);
+            border-radius: 8px;
+            color: #29415f;
+            background: #eaf2ff;
+        }
+        .quote-button {
+            display: inline-flex;
+            min-height: 50px;
+            align-items: center;
+            justify-content: center;
+            margin-top: 18px;
+            padding: 12px 20px;
+            border-radius: 12px;
+            color: #fff;
+            background: #16a765;
+            font-weight: 800;
+        }
+        .quote-button:hover { background: #128955; }
+        .not-found { color: #9f1239; }
+        @media (max-width: 520px) {
+            .site-header { padding: 14px 16px; }
+            .topbar { align-items: flex-start; flex-direction: column-reverse; }
+            main { width: min(100% - 24px, 960px); margin-top: 24px; }
+            .quote-button { width: 100%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="topbar">
+            <a class="back-link" href="index.html?lang=en#lic-plans" data-i18n="backToPlans">← All LIC plans</a>
+            <div class="language-switch" role="group" aria-label="Choose language">
+                <button class="language-button" type="button" lang="en" data-language="en" aria-pressed="true">English</button>
+                <button class="language-button" type="button" lang="hi" data-language="hi" aria-pressed="false">हिन्दी</button>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="plan-hero" aria-labelledby="plan-name">
+            <p class="eyebrow" data-i18n="planDetails">Plan details</p>
+            <h1 id="plan-name">Loading plan...</h1>
+            <p id="plan-number" class="plan-number"></p>
+            <p id="plan-type" class="plan-type"></p>
+        </section>
+        <section class="detail-card">
+            <h2 data-i18n="premiumHeading">Premium and returns</h2>
+            <p data-i18n="premiumIntro">There is no single premium or return amount for everyone. The official benefit illustration is needed for an accurate estimate.</p>
+            <ul>
+                <li data-i18n="quoteFactor1">Premium depends on the applicant's age, chosen sum assured, policy term and premium-paying term.</li>
+                <li data-i18n="quoteFactor2">Payment frequency, options, riders and underwriting can also affect the quote.</li>
+                <li data-i18n="quoteFactor3">Ask which benefits are guaranteed and which depend on bonuses, investment performance or policy conditions.</li>
+            </ul>
+        </section>
+        <section class="detail-card">
+            <h2 data-i18n="beforeBuyingHeading">What to confirm before choosing</h2>
+            <ul>
+                <li data-i18n="confirm1">Request the current official LIC brochure and a personalized benefit illustration.</li>
+                <li data-i18n="confirm2">Check the premium schedule, payout dates, exclusions, surrender terms and applicable charges.</li>
+                <li data-i18n="confirm3">Confirm the plan's current availability and plan number directly with LIC or an authorized advisor.</li>
+            </ul>
+        </section>
+        <p class="notice" data-i18n="sourceNote">The plan name, number and category shown here come from the supplied list and have not been independently verified. This page does not promise a return or calculate a premium.</p>
+        <a id="quote-link" class="quote-button" href="https://wa.me/919234776779" target="_blank" rel="noopener noreferrer" data-i18n="quoteButton">Ask for a personalized quote on WhatsApp</a>
+    </main>
+    <script>
+        const plans = {
+            "1": { number: "736", name: { en: "LIC Jeevan Labh", hi: "LIC जीवन लाभ (Jeevan Labh)" }, type: { en: "Life insurance / savings plan", hi: "जीवन बीमा / बचत योजना" } },
+            "2": { number: "715", name: { en: "LIC New Jeevan Anand", hi: "LIC न्यू जीवन आनंद (New Jeevan Anand)" }, type: { en: "Life insurance / savings plan", hi: "जीवन बीमा / बचत योजना" } },
+            "3": { number: "733", name: { en: "LIC Jeevan Lakshya", hi: "LIC जीवन लक्ष्य (Jeevan Lakshya)" }, type: { en: "Life insurance plan", hi: "जीवन बीमा योजना" } },
+            "4": { number: "771", name: { en: "LIC Jeevan Utsav", hi: "LIC जीवन उत्सव (Jeevan Utsav)" }, type: { en: "Life insurance plan", hi: "जीवन बीमा योजना" } },
+            "5": { number: "745", name: { en: "LIC Jeevan Umang", hi: "LIC जीवन उमंग (Jeevan Umang)" }, type: { en: "Life insurance plan", hi: "जीवन बीमा योजना" } },
+            "6": { number: "774", name: { en: "LIC Amritbaal", hi: "LIC अमृतबाल (Amritbaal)" }, type: { en: "Child plan", hi: "बाल योजना" } },
+            "7": { number: "734", name: { en: "LIC Jeevan Tarun", hi: "LIC जीवन तरुण (Jeevan Tarun)" }, type: { en: "Child plan", hi: "बाल योजना" } },
+            "8": { number: "732", name: { en: "LIC New Children's Money Back Plan", hi: "LIC न्यू चिल्ड्रन्स मनी बैक प्लान" }, type: { en: "Child money-back plan", hi: "बाल मनी-बैक योजना" } },
+            "9": { number: "720 / 721", name: { en: "LIC New Money Back Plan — 20 and 25 years", hi: "LIC न्यू मनी बैक प्लान — 20 और 25 वर्ष" }, type: { en: "Money-back plan", hi: "मनी-बैक योजना" } },
+            "10": { number: "748", name: { en: "LIC Bima Shree", hi: "LIC बीमा श्री (Bima Shree)" }, type: { en: "Life insurance plan", hi: "जीवन बीमा योजना" } },
+            "11": { number: "758", name: { en: "LIC New Jeevan Shanti", hi: "LIC न्यू जीवन शांति (New Jeevan Shanti)" }, type: { en: "Pension / annuity plan", hi: "पेंशन / वार्षिकी योजना" } },
+            "12": { number: "857", name: { en: "LIC Jeevan Akshay-VII", hi: "LIC जीवन अक्षय-VII (Jeevan Akshay-VII)" }, type: { en: "Immediate pension / annuity plan", hi: "तत्काल पेंशन / वार्षिकी योजना" } },
+            "13": { number: "862", name: { en: "LIC Saral Pension", hi: "LIC सरल पेंशन (Saral Pension)" }, type: { en: "Pension / annuity plan", hi: "पेंशन / वार्षिकी योजना" } },
+            "14": { number: "890", name: { en: "LIC New Bima Jyoti", hi: "LIC न्यू बीमा ज्योति (New Bima Jyoti)" }, type: { en: "Life insurance plan", hi: "जीवन बीमा योजना" } },
+            "15": { number: "768", name: { en: "LIC Jeevan Azad", hi: "LIC जीवन आज़ाद (Jeevan Azad)" }, type: { en: "Life insurance plan", hi: "जीवन बीमा योजना" } },
+            "16": { number: "717", name: { en: "LIC Single Premium Endowment Plan", hi: "LIC सिंगल प्रीमियम एंडोमेंट प्लान" }, type: { en: "Single-premium endowment plan", hi: "एकल प्रीमियम एंडोमेंट योजना" } },
+            "17": { number: "859 / 954", name: { en: "LIC Saral Jeevan Bima / New Tech Term", hi: "LIC सरल जीवन बीमा / न्यू टेक टर्म" }, type: { en: "Term insurance plans", hi: "टर्म बीमा योजनाएँ" } },
+            "18": { number: "870", name: { en: "LIC Jeevan Kiran", hi: "LIC जीवन किरण (Jeevan Kiran)" }, type: { en: "Life insurance plan", hi: "जीवन बीमा योजना" } },
+            "19": { number: "907 / 908", name: { en: "LIC Health Shield / Cancer Cover", hi: "LIC हेल्थ शील्ड / कैंसर कवर" }, type: { en: "Health / cancer cover", hi: "स्वास्थ्य / कैंसर कवर" } },
+            "20": { number: "849 / 852 / 873", name: { en: "LIC Nivesh Plus / SIIP / Index Plus", hi: "LIC निवेश प्लस / SIIP / इंडेक्स प्लस" }, type: { en: "ULIP / market-linked plans", hi: "ULIP / बाज़ार से जुड़े प्लान" } }
+        };
+        const copy = {
+            en: {
+                pageTitle: "LIC Plan Details | Santosh Ojha",
+                description: "Plan information and a personalized LIC quote request for Santosh Ojha's insurance website.",
+                backToPlans: "← All LIC plans",
+                planDetails: "Plan details",
+                planNumber: "Plan number",
+                premiumHeading: "Premium and returns",
+                premiumIntro: "There is no single premium or return amount for everyone. The official benefit illustration is needed for an accurate estimate.",
+                quoteFactor1: "Premium depends on the applicant's age, chosen sum assured, policy term and premium-paying term.",
+                quoteFactor2: "Payment frequency, options, riders and underwriting can also affect the quote.",
+                quoteFactor3: "Ask which benefits are guaranteed and which depend on bonuses, investment performance or policy conditions.",
+                beforeBuyingHeading: "What to confirm before choosing",
+                confirm1: "Request the current official LIC brochure and a personalized benefit illustration.",
+                confirm2: "Check the premium schedule, payout dates, exclusions, surrender terms and applicable charges.",
+                confirm3: "Confirm the plan's current availability and plan number directly with LIC or an authorized advisor.",
+                sourceNote: "The plan name, number and category shown here come from the supplied list and have not been independently verified. This page does not promise a return or calculate a premium.",
+                quoteButton: "Ask for a personalized quote on WhatsApp",
+                quoteMessageStart: "Hello Santosh ji, I would like a personalized quote for",
+                quoteMessageEnd: "My age: [add]. Desired sum assured: [add]. Preferred term/payment frequency: [add]. Please share the current official LIC benefit illustration, payable premium, and guaranteed and non-guaranteed benefits.",
+                notFound: "Plan not found"
+            },
+            hi: {
+                pageTitle: "LIC प्लान की जानकारी | संतोष ओझा",
+                description: "संतोष ओझा की बीमा वेबसाइट पर LIC प्लान की जानकारी और व्यक्तिगत कोट का अनुरोध।",
+                backToPlans: "← सभी LIC योजनाएँ",
+                planDetails: "योजना की जानकारी",
+                planNumber: "प्लान नंबर",
+                premiumHeading: "प्रीमियम और रिटर्न",
+                premiumIntro: "हर व्यक्ति के लिए प्रीमियम या रिटर्न की एक निश्चित राशि नहीं होती। सही अनुमान के लिए LIC का आधिकारिक benefit illustration ज़रूरी है।",
+                quoteFactor1: "प्रीमियम आवेदक की उम्र, चुनी गई बीमा राशि, पॉलिसी अवधि और प्रीमियम भरने की अवधि पर निर्भर करता है।",
+                quoteFactor2: "भुगतान की आवृत्ति, चुने गए विकल्प, राइडर और अंडरराइटिंग से भी कोट बदल सकता है।",
+                quoteFactor3: "पूछें कि कौन-से लाभ गारंटीड हैं और कौन-से बोनस, निवेश प्रदर्शन या पॉलिसी की शर्तों पर निर्भर हैं।",
+                beforeBuyingHeading: "योजना चुनने से पहले पुष्टि करें",
+                confirm1: "LIC का मौजूदा आधिकारिक ब्रोशर और आपके लिए तैयार किया गया benefit illustration माँगें।",
+                confirm2: "प्रीमियम शेड्यूल, भुगतान की तारीखें, अपवाद, सरेंडर की शर्तें और लागू शुल्क जाँचें।",
+                confirm3: "योजना की मौजूदा उपलब्धता और प्लान नंबर सीधे LIC या अधिकृत सलाहकार से पक्का करें।",
+                sourceNote: "यहाँ योजना का नाम, नंबर और श्रेणी दी गई सूची के अनुसार हैं; इनकी स्वतंत्र पुष्टि नहीं हुई है। यह पेज किसी रिटर्न का वादा या प्रीमियम की गणना नहीं करता।",
+                quoteButton: "WhatsApp पर व्यक्तिगत कोट माँगें",
+                quoteMessageStart: "नमस्ते संतोष जी, मुझे इस योजना का व्यक्तिगत कोट चाहिए:",
+                quoteMessageEnd: "मेरी उम्र: [भरें]। अपेक्षित बीमा राशि: [भरें]। पसंदीदा अवधि/भुगतान आवृत्ति: [भरें]। कृपया LIC का मौजूदा आधिकारिक benefit illustration, प्रीमियम और गारंटीड व नॉन-गारंटीड लाभ साझा करें।",
+                notFound: "योजना नहीं मिली"
+            }
+        };
+        const parameters = new URLSearchParams(window.location.search);
+        const plan = plans[parameters.get("plan")];
+        const language = parameters.get("lang") === "hi" ? "hi" : "en";
+
+        function setLanguage(nextLanguage) {
+            const text = copy[nextLanguage];
+            document.documentElement.lang = nextLanguage;
+            document.title = text.pageTitle;
+            document.querySelector('meta[name="description"]').content = text.description;
+            document.querySelectorAll("[data-i18n]").forEach(element => {
+                element.textContent = text[element.dataset.i18n];
+            });
+            document.querySelectorAll("[data-language]").forEach(button => {
+                button.setAttribute("aria-pressed", String(button.dataset.language === nextLanguage));
+            });
+            document.querySelector(".back-link").href = `index.html?lang=${nextLanguage}#lic-plans`;
+            const url = new URL(window.location.href);
+            url.searchParams.set("lang", nextLanguage);
+            window.history.replaceState(null, "", url);
+
+            const name = document.querySelector("#plan-name");
+            const number = document.querySelector("#plan-number");
+            const type = document.querySelector("#plan-type");
+            const quoteLink = document.querySelector("#quote-link");
+            if (!plan) {
+                name.textContent = text.notFound;
+                name.classList.add("not-found");
+                number.textContent = "";
+                type.textContent = "";
+                document.querySelectorAll(".detail-card, .notice").forEach(element => {
+                    element.hidden = true;
+                });
+                quoteLink.hidden = true;
+                return;
+            }
+
+            name.textContent = plan.name[nextLanguage];
+            number.textContent = `${text.planNumber}: ${plan.number}`;
+            type.textContent = plan.type[nextLanguage];
+            quoteLink.href = `https://wa.me/919234776779?text=${encodeURIComponent(`${text.quoteMessageStart} ${plan.name[nextLanguage]} (${text.planNumber} ${plan.number}). ${text.quoteMessageEnd}`)}`;
+        }
+
+        document.querySelectorAll("[data-language]").forEach(button => {
+            button.addEventListener("click", () => setLanguage(button.dataset.language));
+        });
+        setLanguage(language);
+    </script>
+</body>
+</html>

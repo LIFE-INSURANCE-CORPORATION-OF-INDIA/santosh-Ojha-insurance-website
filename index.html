@@ -192,15 +192,6 @@
             object-position: center 40%;
             filter: saturate(1.08) contrast(1.04) brightness(1.02);
         }
-        .lic-photo-badge {
-            padding: 3px 10px;
-            border-radius: 7px;
-            color: var(--navy);
-            background: #f7d64a;
-            font-size: .68rem;
-            font-weight: 950;
-            letter-spacing: .08em;
-        }
         .advisor-photo-tag {
             padding: 4px 9px;
             border-radius: 6px;
@@ -244,6 +235,20 @@
             font-weight: 900;
             letter-spacing: -.025em;
             text-wrap: balance;
+        }
+        .advisor-role-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .advisor-license-tag {
+            display: inline-flex;
+            align-items: center;
+            min-height: 22px;
+            padding: 2px 8px;
+            border-radius: 6px;
+            color: #fff;
+            background: linear-gradient(135deg, #1674f5, #0b3f96);
+            box-shadow: 0 4px 12px rgb(18 100 241 / 26%);
+            font-size: .64rem;
+            font-weight: 900;
+            letter-spacing: .06em;
         }
         .advisor-role {
             margin: 3px 0 10px;
@@ -480,19 +485,22 @@
             <div class="language-switch" role="group" aria-label="Choose language" data-i18n-aria="chooseLanguage">
                 <button class="language-button" type="button" lang="en" data-language="en" aria-pressed="true">English</button>
                 <button class="language-button" type="button" lang="hi" data-language="hi" aria-pressed="false">हिन्दी</button>
+                <button class="language-button" type="button" lang="bho" data-language="bho" aria-pressed="false">भोजपुरी</button>
             </div>
             <section class="advisor-card" aria-label="Chief advisor details" data-i18n-aria="advisorDetails">
                 <div class="advisor-photo-panel">
                     <a class="advisor-avatar" href="assets/santosh-ojha-profile.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size photo of Santosh Ojha" data-i18n-aria="openPortrait">
                         <img src="assets/santosh-ojha-profile.jpg?v=2" alt="Photo of Santosh Ojha" data-i18n-alt="portrait">
                     </a>
-                    <span class="lic-photo-badge">LIC</span>
                     <span class="advisor-photo-tag" data-i18n="advisorPhotoTag">Insurance Advisor</span>
                 </div>
                 <div>
                     <div class="advisor-brand"><span class="lic-mark">LIC</span> <span data-i18n="licName">Life Insurance Corporation of India</span></div>
                     <h2 data-i18n="advisorName">Santosh Kumar Ojha</h2>
-                    <p class="advisor-role" data-i18n="advisorRole">Chief Insurance Advisor</p>
+                    <div class="advisor-role-line">
+                        <p class="advisor-role" data-i18n="advisorRole">Chief Insurance Advisor</p>
+                        <span class="advisor-license-tag">LIC</span>
+                    </div>
                     <dl class="advisor-details">
                         <dt data-i18n="mobile">Mobile</dt>
                         <dd><a href="tel:+919234776779">9234776779</a></dd>
@@ -847,7 +855,105 @@
                 }
             }
         };
-        let currentLanguage = new URLSearchParams(window.location.search).get("lang") === "hi" ? "hi" : "en";
+        translations.bho = {
+            ...translations.hi,
+            pageTitle: "संतोष ओझा | बीमा सलाहकार",
+            description: "स्वास्थ्य, गाड़ी आ जीवन बीमा खातिर संतोष ओझा से भरोसेमंद सलाह।",
+            chooseLanguage: "भाषा चुनीं",
+            advisorDetails: "बीमा सलाहकार के जानकारी",
+            openPortrait: "संतोष ओझा के पूरा फोटो खोलीं",
+            portrait: "संतोष ओझा के फोटो",
+            advisorName: "संतोष कुमार ओझा",
+            advisorRole: "मुख्य बीमा सलाहकार",
+            advisorPhotoTag: "बीमा सलाहकार",
+            galleryHeading: "फोटो गैलरी",
+            gallerySubtitle: "पूरा फोटो देखे खातिर कवनो फोटो पर क्लिक करीं",
+            galleryOpen1: "पूरा फोटो खोलीं: संतोष ओझा एक कार्यक्रम में",
+            galleryOpen3: "पूरा फोटो खोलीं: संतोष ओझा बगइचा में",
+            galleryAlt1: "संतोष ओझा एक कार्यक्रम में",
+            galleryAlt3: "संतोष ओझा बगइचा में",
+            galleryCaption1: "एक कार्यक्रम में",
+            galleryCaption3: "बगइचा में",
+            mobile: "मोबाइल",
+            alternateNumber: "दूसर नंबर",
+            office: "ऑफिस",
+            address: "रामनगर मेन कॉलोनी, गोरया बाबा मोड़ लगे, चांदवा, आरा",
+            officeHours: "ऑफिस के समय",
+            checkingHours: "समय देखल जाता...",
+            hours: "· बिहान 9:00 से साँझ 6:00 बजे तक",
+            heroTitle: "आवे वाला हर दिन",
+            heroTitleEnd: "सुरक्षित बनाईं।",
+            heroSubtitle: "रउआ आ रउआ के परिवार खातिर सरल आ साफ-सुथरा बीमा सलाह—जीवन के हर पड़ाव पर सही सुरक्षा के साथ।",
+            contactOptions: "संपर्क के तरीका",
+            callButton: "📞 कॉल करीं 9234776779",
+            whatsappButton: "💬 WhatsApp पर बात करीं",
+            callbackLabel: "वापस फोन करे खातिर नंबर (वैकल्पिक)",
+            callbackPlaceholder: "आपन फोन नंबर लिखीं",
+            callbackHint: "वेबसाइट नंबर सेव ना करेले; ई खाली WhatsApp संदेश के ड्राफ्ट में जुड़ेला।",
+            callbackSubmit: "नंबर WhatsApp संदेश में जोड़ीं",
+            callbackNumberReady: "नंबर लिखाइल बा। संदेश में जोड़े खातिर “नंबर WhatsApp संदेश में जोड़ीं” दबाईं। नंबर के जाँच नइखे भइल।",
+            callbackNumberAdded: "✅ नंबर WhatsApp संदेश के ड्राफ्ट में जुड़ गइल (अभी भेजल नइखे गइल; जाँचल नइखे गइल)।",
+            callbackNumberRequired: "पहिले आपन फोन नंबर लिखीं।",
+            callbackNumberMessage: "वापस फोन करे खातिर हमार नंबर बा: ",
+            solutionsTitle: "बीमा के उपाय",
+            solutionsSubtitle: "रउआ के जरूरी चीज़न के सुरक्षा",
+            policyHeading: "LIC के योजना — नाम आ प्लान नंबर",
+            policySubtitle: "आसान जानकारी आ आपन कोट खातिर योजना पर क्लिक करीं",
+            policyNote: "नाम आ नंबर सलाहकार से मिलल सूची पर आधारित बा। उपलब्धता आ शर्त बदल सकेला; योजना चुने से पहिले LIC से नया जानकारी पक्का करीं।",
+            policy1: "LIC Jeevan Labh (प्लान नं. 736)",
+            policy2: "LIC New Jeevan Anand (प्लान नं. 715)",
+            policy3: "LIC Jeevan Lakshya (प्लान नं. 733)",
+            policy4: "LIC Jeevan Utsav (प्लान नं. 771)",
+            policy5: "LIC Jeevan Umang (प्लान नं. 745)",
+            policy6: "LIC Amritbaal — लइका खातिर योजना (प्लान नं. 774)",
+            policy7: "LIC Jeevan Tarun — लइका खातिर योजना (प्लान नं. 734)",
+            policy8: "LIC New Children's Money Back Plan (प्लान नं. 732)",
+            policy9: "LIC New Money Back Plan — 20 आ 25 बरिस (प्लान नं. 720 / 721)",
+            policy10: "LIC Bima Shree (प्लान नं. 748)",
+            policy11: "LIC New Jeevan Shanti — पेंशन (प्लान नं. 758)",
+            policy12: "LIC Jeevan Akshay-VII — तुरंत पेंशन (प्लान नं. 857)",
+            policy13: "LIC Saral Pension (प्लान नं. 862)",
+            policy14: "LIC New Bima Jyoti (प्लान नं. 890)",
+            policy15: "LIC Jeevan Azad (प्लान नं. 768)",
+            policy16: "LIC Single Premium Endowment Plan (प्लान नं. 717)",
+            policy17: "LIC Saral Jeevan Bima / New Tech Term (प्लान नं. 859 / 954)",
+            policy18: "LIC Jeevan Kiran (प्लान नं. 870)",
+            policy19: "LIC Health Shield / Cancer Cover (प्लान नं. 907 / 908)",
+            policy20: "LIC Nivesh Plus / SIIP / Index Plus (प्लान नं. 849 / 852 / 873 — ULIP)",
+            healthTitle: "स्वास्थ्य बीमा",
+            healthPoint1: "पॉलिसी के शर्त के हिसाब से योग्य अस्पताल में बिना नकद इलाज।",
+            healthPoint2: "योजना के हिसाब से अस्पताल में भर्ती होखे से पहिले आ बाद के खर्च के कवर।",
+            healthPoint3: "लागू नियम के तहत टैक्स में छूट मिल सकेला।",
+            askWhatsapp: "WhatsApp पर पूछीं",
+            carTitle: "गाड़ी के बीमा",
+            carPoint1: "दुर्घटना, चोरी आ प्राकृतिक आपदा से सुरक्षा।",
+            carPoint2: "बीमा कंपनी के नेटवर्क में बिना नकद गैरेज के सुविधा।",
+            carPoint3: "थर्ड-पार्टी, आपन गाड़ी के नुकसान आ जीरो डेप्रिसिएशन के विकल्प मिल सकेला।",
+            bikeTitle: "बाइक के बीमा",
+            bikePoint1: "थर्ड-पार्टी आ आपन गाड़ी के नुकसान के कवर के विकल्प।",
+            bikePoint2: "कानूनी आ पॉलिसी के जरूरत पर सलाह।",
+            bikePoint3: "चोरी आ नुकसान के दावा पॉलिसी के शर्त आ मंजूरी पर निर्भर बा।",
+            lifeTitle: "जीवन बीमा",
+            lifePoint1: "चुनल योजना के हिसाब से रउआ परिवार खातिर आर्थिक सुरक्षा।",
+            lifePoint2: "योग्यता आ पॉलिसी के शर्त के हिसाब से जीवन कवर के विकल्प।",
+            lifePoint3: "बचत आ निवेश के विकल्प योजना के शर्त पर निर्भर बा।",
+            visitOffice: "ऑफिस आईं",
+            officeCallButton: "📞 9234776779",
+            disclaimer: "बीमा के लाभ, योग्यता आ दावा पॉलिसी के शर्त के अधीन बा।",
+            whatsappAria: "संतोष ओझा से WhatsApp पर बात करीं",
+            floatingWhatsapp: "💬 WhatsApp",
+            openStatus: "अभी खुलल बा",
+            closedStatus: "अभी बंद बा",
+            whatsappMessages: {
+                general: "प्रणाम संतोष जी, हमरा बीमा योजना के बारे में जानकारी चाहीं। कृपया सही विकल्प, योग्यता, प्रीमियम आ आगे के तरीका बताईं।",
+                health: "प्रणाम संतोष जी, हमरा स्वास्थ्य बीमा के जानकारी चाहीं। कृपया सही योजना, योग्यता, कवर, प्रीमियम आ आगे के तरीका बताईं।",
+                car: "प्रणाम संतोष जी, हमरा गाड़ी बीमा के जानकारी चाहीं। कृपया सही योजना, कवर के विकल्प, प्रीमियम आ आगे के तरीका बताईं।",
+                bike: "प्रणाम संतोष जी, हमरा बाइक बीमा के जानकारी चाहीं। कृपया सही योजना, कवर के विकल्प, प्रीमियम आ आगे के तरीका बताईं।",
+                life: "प्रणाम संतोष जी, हमरा जीवन बीमा के जानकारी चाहीं। कृपया सही योजना, योग्यता, लाभ, प्रीमियम आ आगे के तरीका बताईं।"
+            }
+        };
+        const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
+        let currentLanguage = requestedLanguage === "hi" || requestedLanguage === "bho" ? requestedLanguage : "en";
         let callbackNumberForMessage = "";
         let callbackStatusKey = "";
 

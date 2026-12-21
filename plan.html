@@ -129,21 +129,25 @@
             <p id="plan-number" class="plan-number"></p>
             <p id="plan-type" class="plan-type"></p>
         </section>
+        <section id="plan-summary" class="detail-card">
+            <h2 data-i18n="summaryHeading">In simple terms</h2>
+            <p id="plan-summary-text"></p>
+        </section>
         <section class="detail-card">
-            <h2 data-i18n="premiumHeading">Premium and returns</h2>
-            <p data-i18n="premiumIntro">There is no single premium or return amount for everyone. The official benefit illustration is needed for an accurate estimate.</p>
+            <h2 data-i18n="premiumHeading">Your premium and benefits</h2>
+            <p data-i18n="premiumIntro">Premium and benefits vary by person and policy. Ask for a personalized LIC illustration before deciding.</p>
             <ul>
-                <li data-i18n="quoteFactor1">Premium depends on the applicant's age, chosen sum assured, policy term and premium-paying term.</li>
-                <li data-i18n="quoteFactor2">Payment frequency, options, riders and underwriting can also affect the quote.</li>
-                <li data-i18n="quoteFactor3">Ask which benefits are guaranteed and which depend on bonuses, investment performance or policy conditions.</li>
+                <li data-i18n="quoteFactor1">The quote depends on age, chosen cover amount and policy duration.</li>
+                <li data-i18n="quoteFactor2">Payment schedule, selected options and eligibility can also affect it.</li>
+                <li data-i18n="quoteFactor3">Ask which amounts are guaranteed and which can change.</li>
             </ul>
         </section>
         <section class="detail-card">
-            <h2 data-i18n="beforeBuyingHeading">What to confirm before choosing</h2>
+            <h2 data-i18n="beforeBuyingHeading">Before you decide</h2>
             <ul>
-                <li data-i18n="confirm1">Request the current official LIC brochure and a personalized benefit illustration.</li>
-                <li data-i18n="confirm2">Check the premium schedule, payout dates, exclusions, surrender terms and applicable charges.</li>
-                <li data-i18n="confirm3">Confirm the plan's current availability and plan number directly with LIC or an authorized advisor.</li>
+                <li data-i18n="confirm1">Ask for the current LIC brochure and a personalized benefit illustration.</li>
+                <li data-i18n="confirm2">Check when premiums are due, when benefits may be paid and what exclusions or charges apply.</li>
+                <li data-i18n="confirm3">Confirm the plan is currently available and check its number with LIC or an authorized advisor.</li>
             </ul>
         </section>
         <p class="notice" data-i18n="sourceNote">The plan name, number and category shown here come from the supplied list and have not been independently verified. This page does not promise a return or calculate a premium.</p>
@@ -172,6 +176,52 @@
             "19": { number: "907 / 908", name: { en: "LIC Health Shield / Cancer Cover", hi: "LIC हेल्थ शील्ड / कैंसर कवर" }, type: { en: "Health / cancer cover", hi: "स्वास्थ्य / कैंसर कवर" } },
             "20": { number: "849 / 852 / 873", name: { en: "LIC Nivesh Plus / SIIP / Index Plus", hi: "LIC निवेश प्लस / SIIP / इंडेक्स प्लस" }, type: { en: "ULIP / market-linked plans", hi: "ULIP / बाज़ार से जुड़े प्लान" } }
         };
+        const summaries = {
+            en: {
+                "1": "A life insurance savings plan. Ask how the selected term affects maturity benefits and any bonus.",
+                "2": "A life insurance plan with a savings component. Check what cover, if any, continues after maturity under current terms.",
+                "3": "A life insurance plan for long-term family goals. Ask how maturity and death benefits work under the current policy.",
+                "4": "An insurance plan with income-related benefits in the supplied description. Confirm when payments can start and what conditions apply.",
+                "5": "A long-term life insurance plan. Ask when periodic benefits begin and what the final benefit includes.",
+                "6": "A child-focused plan. Review the benefit schedule against the child's age and education goal.",
+                "7": "A child plan with benefits linked to policy milestones. Ask which payout option fits your education timeline.",
+                "8": "A child-oriented money-back plan. Confirm payout dates and maturity benefits in the official illustration.",
+                "9": "A money-back plan. Compare the selected term, scheduled payouts and final maturity benefit.",
+                "10": "A life insurance plan. Request the current brochure for its entry conditions, payment schedule and benefits.",
+                "11": "A pension plan where income may start after a selected deferment. Ask about annuity options and payment frequency.",
+                "12": "An immediate-pension or annuity plan. Income depends on the purchase amount and selected option.",
+                "13": "A pension plan. Check the payout option and what happens to the purchase amount under that option.",
+                "14": "A life insurance savings plan. Review the current policy term, premium schedule and maturity benefit.",
+                "15": "A life insurance plan. Confirm the premium period and maturity benefit in the current brochure.",
+                "16": "A single-premium endowment plan. Ask how the one-time premium, policy term and benefits are defined.",
+                "17": "Term insurance options. Compare the cover, duration and whether a premium-return option applies to the selected plan.",
+                "18": "A life insurance plan. Confirm whether the current version includes a return-of-premium option and its conditions.",
+                "19": "Health and cancer cover options. Confirm covered conditions, claim requirements, waiting periods and exclusions.",
+                "20": "Market-linked ULIP options. Fund values can rise or fall; returns are not guaranteed. Review charges, lock-in and investment risk."
+            },
+            hi: {
+                "1": "यह जीवन बीमा और बचत योजना है। चुनी गई अवधि से मैच्योरिटी लाभ और बोनस पर क्या असर होगा, पूछें।",
+                "2": "इस योजना में जीवन बीमा के साथ बचत का पहलू है। मौजूदा शर्तों में मैच्योरिटी के बाद कोई कवर जारी रहता है या नहीं, पुष्टि करें।",
+                "3": "यह परिवार के लंबे समय के लक्ष्यों के लिए जीवन बीमा योजना है। मौजूदा पॉलिसी में मैच्योरिटी और मृत्यु लाभ कैसे मिलते हैं, पूछें।",
+                "4": "दी गई जानकारी में इस योजना के साथ आय-संबंधी लाभ बताए गए हैं। भुगतान कब शुरू हो सकता है और कौन-सी शर्तें लागू हैं, पुष्टि करें।",
+                "5": "यह लंबे समय की जीवन बीमा योजना है। नियमित लाभ कब शुरू होते हैं और अंतिम लाभ में क्या शामिल है, पूछें।",
+                "6": "यह बच्चों के लिए योजना है। बच्चे की उम्र और शिक्षा के लक्ष्य के अनुसार लाभों का शेड्यूल समझें।",
+                "7": "यह बच्चों की योजना है, जिसमें लाभ पॉलिसी के तय पड़ावों से जुड़े हैं। शिक्षा की समय-सीमा के अनुसार भुगतान विकल्प पूछें।",
+                "8": "यह बच्चों के लिए मनी-बैक योजना है। आधिकारिक illustration में भुगतान की तारीखें और मैच्योरिटी लाभ जाँचें।",
+                "9": "यह मनी-बैक योजना है। चुनी गई अवधि, बीच के भुगतानों और अंतिम मैच्योरिटी लाभ की तुलना करें।",
+                "10": "यह जीवन बीमा योजना है। पात्रता, प्रीमियम शेड्यूल और लाभों के लिए मौजूदा ब्रोशर माँगें।",
+                "11": "यह पेंशन योजना है, जिसमें चुनी गई deferment अवधि के बाद आय शुरू हो सकती है। annuity विकल्प और भुगतान की आवृत्ति पूछें।",
+                "12": "यह तुरंत पेंशन/annuity योजना है। पेंशन की राशि जमा रकम और चुने गए विकल्प पर निर्भर करती है।",
+                "13": "यह पेंशन योजना है। भुगतान विकल्प और उस विकल्प में जमा राशि के साथ क्या होता है, जाँचें।",
+                "14": "यह जीवन बीमा और बचत योजना है। मौजूदा पॉलिसी अवधि, प्रीमियम शेड्यूल और मैच्योरिटी लाभ समझें।",
+                "15": "यह जीवन बीमा योजना है। मौजूदा ब्रोशर में प्रीमियम अवधि और मैच्योरिटी लाभ की पुष्टि करें।",
+                "16": "यह single-premium endowment योजना है। एकमुश्त प्रीमियम, पॉलिसी अवधि और लाभ कैसे तय होते हैं, पूछें।",
+                "17": "ये term insurance विकल्प हैं। कवर, अवधि और चुनी गई योजना में प्रीमियम-वापसी का विकल्प लागू है या नहीं, तुलना करें।",
+                "18": "यह जीवन बीमा योजना है। मौजूदा संस्करण में premium-return विकल्प है या नहीं और उसकी शर्तें क्या हैं, पुष्टि करें।",
+                "19": "ये स्वास्थ्य और कैंसर कवर विकल्प हैं। कवर की गई बीमारियाँ, दावा शर्तें, waiting period और अपवाद जाँचें।",
+                "20": "ये बाज़ार से जुड़े ULIP विकल्प हैं। फंड का मूल्य बढ़ या घट सकता है; रिटर्न की गारंटी नहीं होती। शुल्क, lock-in और निवेश जोखिम समझें।"
+            }
+        };
         const copy = {
             en: {
                 pageTitle: "LIC Plan Details | Santosh Ojha",
@@ -179,16 +229,17 @@
                 backToPlans: "← All LIC plans",
                 planDetails: "Plan details",
                 planNumber: "Plan number",
-                premiumHeading: "Premium and returns",
-                premiumIntro: "There is no single premium or return amount for everyone. The official benefit illustration is needed for an accurate estimate.",
-                quoteFactor1: "Premium depends on the applicant's age, chosen sum assured, policy term and premium-paying term.",
-                quoteFactor2: "Payment frequency, options, riders and underwriting can also affect the quote.",
-                quoteFactor3: "Ask which benefits are guaranteed and which depend on bonuses, investment performance or policy conditions.",
-                beforeBuyingHeading: "What to confirm before choosing",
-                confirm1: "Request the current official LIC brochure and a personalized benefit illustration.",
-                confirm2: "Check the premium schedule, payout dates, exclusions, surrender terms and applicable charges.",
-                confirm3: "Confirm the plan's current availability and plan number directly with LIC or an authorized advisor.",
-                sourceNote: "The plan name, number and category shown here come from the supplied list and have not been independently verified. This page does not promise a return or calculate a premium.",
+                summaryHeading: "In simple terms",
+                premiumHeading: "Your premium and benefits",
+                premiumIntro: "Premium and benefits vary by person and policy. Ask for a personalized LIC illustration before deciding.",
+                quoteFactor1: "The quote depends on age, chosen cover amount and policy duration.",
+                quoteFactor2: "Payment schedule, selected options and eligibility can also affect it.",
+                quoteFactor3: "Ask which amounts are guaranteed and which can change.",
+                beforeBuyingHeading: "Before you decide",
+                confirm1: "Ask for the current LIC brochure and a personalized benefit illustration.",
+                confirm2: "Check when premiums are due, when benefits may be paid and what exclusions or charges apply.",
+                confirm3: "Confirm the plan is currently available and check its number with LIC or an authorized advisor.",
+                sourceNote: "Plan names, numbers and summaries are based on the supplied list and have not been independently confirmed with LIC. This page does not promise a return or calculate a premium.",
                 quoteButton: "Ask for a personalized quote on WhatsApp",
                 quoteMessageStart: "Hello Santosh ji, I would like a personalized quote for",
                 quoteMessageEnd: "My age: [add]. Desired sum assured: [add]. Preferred term/payment frequency: [add]. Please share the current official LIC benefit illustration, payable premium, and guaranteed and non-guaranteed benefits.",
@@ -200,16 +251,17 @@
                 backToPlans: "← सभी LIC योजनाएँ",
                 planDetails: "योजना की जानकारी",
                 planNumber: "प्लान नंबर",
-                premiumHeading: "प्रीमियम और रिटर्न",
-                premiumIntro: "हर व्यक्ति के लिए प्रीमियम या रिटर्न की एक निश्चित राशि नहीं होती। सही अनुमान के लिए LIC का आधिकारिक benefit illustration ज़रूरी है।",
-                quoteFactor1: "प्रीमियम आवेदक की उम्र, चुनी गई बीमा राशि, पॉलिसी अवधि और प्रीमियम भरने की अवधि पर निर्भर करता है।",
-                quoteFactor2: "भुगतान की आवृत्ति, चुने गए विकल्प, राइडर और अंडरराइटिंग से भी कोट बदल सकता है।",
-                quoteFactor3: "पूछें कि कौन-से लाभ गारंटीड हैं और कौन-से बोनस, निवेश प्रदर्शन या पॉलिसी की शर्तों पर निर्भर हैं।",
-                beforeBuyingHeading: "योजना चुनने से पहले पुष्टि करें",
-                confirm1: "LIC का मौजूदा आधिकारिक ब्रोशर और आपके लिए तैयार किया गया benefit illustration माँगें।",
-                confirm2: "प्रीमियम शेड्यूल, भुगतान की तारीखें, अपवाद, सरेंडर की शर्तें और लागू शुल्क जाँचें।",
-                confirm3: "योजना की मौजूदा उपलब्धता और प्लान नंबर सीधे LIC या अधिकृत सलाहकार से पक्का करें।",
-                sourceNote: "यहाँ योजना का नाम, नंबर और श्रेणी दी गई सूची के अनुसार हैं; इनकी स्वतंत्र पुष्टि नहीं हुई है। यह पेज किसी रिटर्न का वादा या प्रीमियम की गणना नहीं करता।",
+                summaryHeading: "सरल भाषा में",
+                premiumHeading: "आपका प्रीमियम और लाभ",
+                premiumIntro: "प्रीमियम और लाभ व्यक्ति तथा पॉलिसी के अनुसार बदलते हैं। फैसला करने से पहले LIC से अपने लिए illustration माँगें।",
+                quoteFactor1: "कोट उम्र, चुनी गई बीमा राशि और पॉलिसी अवधि पर निर्भर करता है।",
+                quoteFactor2: "भुगतान का शेड्यूल, चुने गए विकल्प और पात्रता से भी राशि बदल सकती है।",
+                quoteFactor3: "पूछें कि कौन-सी राशि गारंटीड है और कौन-सी बदल सकती है।",
+                beforeBuyingHeading: "फैसला करने से पहले",
+                confirm1: "LIC का मौजूदा ब्रोशर और अपने लिए तैयार किया गया benefit illustration माँगें।",
+                confirm2: "प्रीमियम कब देना है, लाभ कब मिल सकते हैं और कौन-से अपवाद या शुल्क लागू हैं—जाँचें।",
+                confirm3: "LIC या अधिकृत सलाहकार से योजना की उपलब्धता और प्लान नंबर पक्का करें।",
+                sourceNote: "योजना के नाम, नंबर और सारांश दी गई सूची पर आधारित हैं; LIC से स्वतंत्र पुष्टि नहीं हुई है। यह पेज रिटर्न का वादा या प्रीमियम की गणना नहीं करता।",
                 quoteButton: "WhatsApp पर व्यक्तिगत कोट माँगें",
                 quoteMessageStart: "नमस्ते संतोष जी, मुझे इस योजना का व्यक्तिगत कोट चाहिए:",
                 quoteMessageEnd: "मेरी उम्र: [भरें]। अपेक्षित बीमा राशि: [भरें]। पसंदीदा अवधि/भुगतान आवृत्ति: [भरें]। कृपया LIC का मौजूदा आधिकारिक benefit illustration, प्रीमियम और गारंटीड व नॉन-गारंटीड लाभ साझा करें।",
@@ -239,12 +291,14 @@
             const name = document.querySelector("#plan-name");
             const number = document.querySelector("#plan-number");
             const type = document.querySelector("#plan-type");
+            const summary = document.querySelector("#plan-summary-text");
             const quoteLink = document.querySelector("#quote-link");
             if (!plan) {
                 name.textContent = text.notFound;
                 name.classList.add("not-found");
                 number.textContent = "";
                 type.textContent = "";
+                document.querySelector("#plan-summary").hidden = true;
                 document.querySelectorAll(".detail-card, .notice").forEach(element => {
                     element.hidden = true;
                 });
@@ -255,6 +309,7 @@
             name.textContent = plan.name[nextLanguage];
             number.textContent = `${text.planNumber}: ${plan.number}`;
             type.textContent = plan.type[nextLanguage];
+            summary.textContent = summaries[nextLanguage][parameters.get("plan")];
             quoteLink.href = `https://wa.me/919234776779?text=${encodeURIComponent(`${text.quoteMessageStart} ${plan.name[nextLanguage]} (${text.planNumber} ${plan.number}). ${text.quoteMessageEnd}`)}`;
         }
 

@@ -118,6 +118,31 @@
             font-size: clamp(1rem, 2vw, 1.22rem);
         }
         .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        .callback-field {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
+            align-items: center;
+            gap: 8px 14px;
+            max-width: 700px;
+            margin-top: 16px;
+        }
+        .callback-field label { color: #fff; font-weight: 700; }
+        .callback-field input {
+            width: 100%;
+            min-height: 46px;
+            padding: 10px 14px;
+            border: 1px solid rgb(255 255 255 / 55%);
+            border-radius: 10px;
+            color: var(--ink);
+            background: #fff;
+            font: inherit;
+        }
+        .callback-field p {
+            grid-column: 1 / -1;
+            margin: 0;
+            color: rgb(255 255 255 / 75%);
+            font-size: .82rem;
+        }
         .advisor-card {
             display: grid;
             grid-template-columns: 88px 1fr;
@@ -307,6 +332,8 @@
             .hero { min-height: 410px; padding-top: 40px; }
             .hero h1 { max-width: 500px; }
             .hero-subtitle { max-width: 500px; }
+            .callback-field { grid-template-columns: 1fr; gap: 6px; }
+            .callback-field p { grid-column: auto; }
             .section-heading { align-items: start; flex-direction: column; gap: 4px; margin-top: 44px; }
             .grid { grid-template-columns: 1fr; }
             .card-art { height: 210px; }
@@ -368,6 +395,11 @@
                 <a class="button button-call" href="tel:+919234776779" data-i18n="callButton">📞 Call 9234776779</a>
                 <a class="button button-whatsapp" href="https://wa.me/919234776779" data-whatsapp-message="general" target="_blank" rel="noopener noreferrer" data-i18n="whatsappButton">💬 Chat on WhatsApp</a>
             </nav>
+            <div class="callback-field">
+                <label for="callback-number" data-i18n="callbackLabel">Callback number (optional)</label>
+                <input id="callback-number" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Enter your phone number" data-i18n-placeholder="callbackPlaceholder" aria-describedby="callback-hint">
+                <p id="callback-hint" data-i18n="callbackHint">Only added to the WhatsApp draft when you click an enquiry button; this website does not save it.</p>
+            </div>
         </div>
     </header>
 
@@ -475,6 +507,10 @@
                 contactOptions: "Contact options",
                 callButton: "📞 Call 9234776779",
                 whatsappButton: "💬 Chat on WhatsApp",
+                callbackLabel: "Callback number (optional)",
+                callbackPlaceholder: "Enter your phone number",
+                callbackHint: "Only added to the WhatsApp draft when you click an enquiry button; this website does not save it.",
+                callbackNumberMessage: "My callback number is: ",
                 solutionsTitle: "Insurance Solutions",
                 solutionsSubtitle: "Protection for what matters most",
                 healthTitle: "Health Insurance",
@@ -502,11 +538,11 @@
                 openStatus: "Open now",
                 closedStatus: "Closed now",
                 whatsappMessages: {
-                    general: "Hello Santosh ji, I would like to know more about insurance plans. Please share suitable options, eligibility, premium details, and the next steps. My registered mobile number for a callback is: [please add your number].",
-                    health: "Hello Santosh ji, I would like to know more about Health Insurance. Please share suitable plans, eligibility, coverage, premium details, and the next steps. My registered mobile number for a callback is: [please add your number].",
-                    car: "Hello Santosh ji, I would like to know more about Car Insurance. Please share suitable plans, coverage options, premium details, and the next steps. My registered mobile number for a callback is: [please add your number].",
-                    bike: "Hello Santosh ji, I would like to know more about Bike Insurance. Please share suitable plans, coverage options, premium details, and the next steps. My registered mobile number for a callback is: [please add your number].",
-                    life: "Hello Santosh ji, I would like to know more about Life Insurance. Please share suitable plans, eligibility, benefits, premium details, and the next steps. My registered mobile number for a callback is: [please add your number]."
+                    general: "Hello Santosh ji, I would like to know more about insurance plans. Please share suitable options, eligibility, premium details, and the next steps.",
+                    health: "Hello Santosh ji, I would like to know more about Health Insurance. Please share suitable plans, eligibility, coverage, premium details, and the next steps.",
+                    car: "Hello Santosh ji, I would like to know more about Car Insurance. Please share suitable plans, coverage options, premium details, and the next steps.",
+                    bike: "Hello Santosh ji, I would like to know more about Bike Insurance. Please share suitable plans, coverage options, premium details, and the next steps.",
+                    life: "Hello Santosh ji, I would like to know more about Life Insurance. Please share suitable plans, eligibility, benefits, premium details, and the next steps."
                 }
             },
             hi: {
@@ -531,6 +567,10 @@
                 contactOptions: "संपर्क विकल्प",
                 callButton: "📞 कॉल करें 9234776779",
                 whatsappButton: "💬 WhatsApp पर चैट करें",
+                callbackLabel: "कॉलबैक के लिए नंबर (वैकल्पिक)",
+                callbackPlaceholder: "अपना फ़ोन नंबर लिखें",
+                callbackHint: "यह वेबसाइट नंबर सेव नहीं करती; यह केवल WhatsApp संदेश के ड्राफ्ट में जुड़ता है।",
+                callbackNumberMessage: "कॉलबैक के लिए मेरा नंबर है: ",
                 solutionsTitle: "बीमा समाधान",
                 solutionsSubtitle: "आपकी सबसे अनमोल चीज़ों की सुरक्षा",
                 healthTitle: "स्वास्थ्य बीमा",
@@ -558,15 +598,28 @@
                 openStatus: "अभी खुला है",
                 closedStatus: "अभी बंद है",
                 whatsappMessages: {
-                    general: "नमस्ते संतोष जी, मुझे बीमा योजनाओं के बारे में विस्तार से जानकारी चाहिए। कृपया उपयुक्त विकल्प, पात्रता, प्रीमियम और आगे की प्रक्रिया बताइए। कॉलबैक के लिए मेरा पंजीकृत मोबाइल नंबर: [कृपया अपना नंबर यहाँ लिखें]।",
-                    health: "नमस्ते संतोष जी, मुझे स्वास्थ्य बीमा के बारे में विस्तार से जानकारी चाहिए। कृपया उपयुक्त प्लान, पात्रता, कवरेज, प्रीमियम और आगे की प्रक्रिया बताइए। कॉलबैक के लिए मेरा पंजीकृत मोबाइल नंबर: [कृपया अपना नंबर यहाँ लिखें]।",
-                    car: "नमस्ते संतोष जी, मुझे कार बीमा के बारे में विस्तार से जानकारी चाहिए। कृपया उपयुक्त प्लान, कवरेज के विकल्प, प्रीमियम और आगे की प्रक्रिया बताइए। कॉलबैक के लिए मेरा पंजीकृत मोबाइल नंबर: [कृपया अपना नंबर यहाँ लिखें]।",
-                    bike: "नमस्ते संतोष जी, मुझे बाइक बीमा के बारे में विस्तार से जानकारी चाहिए। कृपया उपयुक्त प्लान, कवरेज के विकल्प, प्रीमियम और आगे की प्रक्रिया बताइए। कॉलबैक के लिए मेरा पंजीकृत मोबाइल नंबर: [कृपया अपना नंबर यहाँ लिखें]।",
-                    life: "नमस्ते संतोष जी, मुझे Life Insurance (जीवन बीमा) के बारे में विस्तार से जानकारी चाहिए। कृपया उपयुक्त प्लान, पात्रता, लाभ, प्रीमियम और आगे की प्रक्रिया बताइए। कॉलबैक के लिए मेरा पंजीकृत मोबाइल नंबर: [कृपया अपना नंबर यहाँ लिखें]।"
+                    general: "नमस्ते संतोष जी, मुझे बीमा योजनाओं के बारे में विस्तार से जानकारी चाहिए। कृपया उपयुक्त विकल्प, पात्रता, प्रीमियम और आगे की प्रक्रिया बताइए।",
+                    health: "नमस्ते संतोष जी, मुझे स्वास्थ्य बीमा के बारे में विस्तार से जानकारी चाहिए। कृपया उपयुक्त प्लान, पात्रता, कवरेज, प्रीमियम और आगे की प्रक्रिया बताइए।",
+                    car: "नमस्ते संतोष जी, मुझे कार बीमा के बारे में विस्तार से जानकारी चाहिए। कृपया उपयुक्त प्लान, कवरेज के विकल्प, प्रीमियम और आगे की प्रक्रिया बताइए।",
+                    bike: "नमस्ते संतोष जी, मुझे बाइक बीमा के बारे में विस्तार से जानकारी चाहिए। कृपया उपयुक्त प्लान, कवरेज के विकल्प, प्रीमियम और आगे की प्रक्रिया बताइए।",
+                    life: "नमस्ते संतोष जी, मुझे Life Insurance (जीवन बीमा) के बारे में विस्तार से जानकारी चाहिए। कृपया उपयुक्त प्लान, पात्रता, लाभ, प्रीमियम और आगे की प्रक्रिया बताइए।"
                 }
             }
         };
         let currentLanguage = "en";
+
+        function updateWhatsappLinks() {
+            const text = translations[currentLanguage];
+            const callbackNumber = document.querySelector("#callback-number").value.trim();
+            const callbackLine = callbackNumber
+                ? `\n${text.callbackNumberMessage}${callbackNumber}`
+                : "";
+
+            document.querySelectorAll("[data-whatsapp-message]").forEach(link => {
+                const message = `${text.whatsappMessages[link.dataset.whatsappMessage]}${callbackLine}`;
+                link.href = `https://wa.me/919234776779?text=${encodeURIComponent(message)}`;
+            });
+        }
 
         function setLanguage(language) {
             currentLanguage = language;
@@ -584,10 +637,10 @@
             document.querySelectorAll("[data-i18n-alt]").forEach(element => {
                 element.alt = text[element.dataset.i18nAlt];
             });
-            document.querySelectorAll("[data-whatsapp-message]").forEach(link => {
-                const message = text.whatsappMessages[link.dataset.whatsappMessage];
-                link.href = `https://wa.me/919234776779?text=${encodeURIComponent(message)}`;
+            document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+                element.placeholder = text[element.dataset.i18nPlaceholder];
             });
+            updateWhatsappLinks();
             document.querySelectorAll("[data-language]").forEach(button => {
                 button.setAttribute("aria-pressed", String(button.dataset.language === language));
             });
@@ -617,6 +670,7 @@
         document.querySelectorAll("[data-language]").forEach(button => {
             button.addEventListener("click", () => setLanguage(button.dataset.language));
         });
+        document.querySelector("#callback-number").addEventListener("input", updateWhatsappLinks);
         setLanguage(currentLanguage);
         window.setInterval(updateOfficeStatus, 60000);
     </script>

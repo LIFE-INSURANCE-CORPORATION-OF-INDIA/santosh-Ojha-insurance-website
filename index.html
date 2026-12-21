@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="hi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="संतोष कुमार ओझा से हेल्थ, कार, बाइक और जीवन बीमा योजनाओं की जानकारी लें।">
+    <meta name="theme-color" content="#0d47a1">
+    <title>संतोष कुमार ओझा | बीमा सलाहकार</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            color: #263238;
+            background: #f4f7f6;
+            font-synthesis: none;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            --blue: #0d47a1;
+            --blue-light: #1976d2;
+            --green: #128c48;
+        }
+
+        * { box-sizing: border-box; }
+        body { margin: 0; line-height: 1.6; }
+        a { color: inherit; }
+        a:focus-visible { outline: 3px solid #ffbf47; outline-offset: 3px; }
+
+        .hero {
+            padding: 38px 16px 34px;
+            color: white;
+            text-align: center;
+            background: linear-gradient(135deg, var(--blue), var(--blue-light));
+        }
+        .hero h1 { margin: 0 0 4px; font-size: clamp(1.7rem, 5vw, 2.25rem); }
+        .hero p { margin: 0 0 20px; opacity: .94; }
+        .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 44px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform .2s, filter .2s;
+        }
+        .button:hover { transform: translateY(-2px); filter: brightness(.96); }
+        .button-call { color: #fff; background: #ef8500; }
+        .button-whatsapp { color: #fff; background: var(--green); }
+
+        main { width: min(1100px, 100% - 32px); margin: 34px auto 42px; }
+        h2 { margin: 0 0 24px; color: var(--blue); text-align: center; font-size: 1.5rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 20px; }
+        .card {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border-radius: 14px;
+            background: white;
+            box-shadow: 0 4px 16px rgb(0 0 0 / 8%);
+        }
+        .card img { display: block; width: 100%; height: 185px; object-fit: cover; background: #e0e0e0; }
+        .card-body { display: flex; flex: 1; flex-direction: column; padding: 20px; }
+        .card h3 { margin: 0 0 10px; color: var(--blue-light); font-size: 1.2rem; line-height: 1.4; }
+        .card ul { flex: 1; margin: 0 0 20px; padding-left: 20px; color: #4b5563; font-size: .94rem; }
+        .card li + li { margin-top: 7px; }
+        .card .button { width: 100%; border-radius: 8px; }
+        .disclaimer { margin: 22px 0 0; color: #58636a; text-align: center; font-size: .85rem; }
+
+        footer { padding: 20px 16px; color: white; text-align: center; background: #1a237e; }
+        footer p { margin: 0; }
+        footer a { font-weight: 700; }
+        .floating-whatsapp {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 2;
+            box-shadow: 0 4px 14px rgb(0 0 0 / 24%);
+        }
+        @media (max-width: 480px) {
+            .hero { padding-top: 30px; }
+            main { margin-top: 28px; }
+            .floating-whatsapp { right: 12px; bottom: 12px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <h1>संतोष कुमार ओझा</h1>
+        <p>आपका विश्वसनीय बीमा सलाहकार (Insurance Advisor)</p>
+        <nav class="actions" aria-label="संपर्क विकल्प">
+            <a class="button button-call" href="tel:+916206574744">📞 कॉल करें: 6206574744</a>
+            <a class="button button-whatsapp"
+               href="https://wa.me/916206574744?text=नमस्ते%20संतोष%20जी%2C%20मुझे%20बीमा%20पॉलिसी%20की%20जानकारी%20चाहिए।"
+               target="_blank" rel="noopener noreferrer">💬 व्हाट्सएप चैट</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>हमारी प्रमुख बीमा योजनाएं</h2>
+        <section class="grid" aria-label="बीमा योजनाएं">
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+                     alt="डॉक्टर मरीज से बात करते हुए" loading="lazy">
+                <div class="card-body">
+                    <h3>हेल्थ इंश्योरेंस</h3>
+                    <ul>
+                        <li>पात्र अस्पतालों में कैशलेस इलाज की सुविधा, योजना की शर्तों के अनुसार।</li>
+                        <li>अस्पताल में भर्ती होने से पहले और बाद के खर्चों का कवर, पॉलिसी के अनुसार।</li>
+                        <li>लागू नियमों और शर्तों के अधीन, आयकर अधिनियम की धारा 80D के तहत संभावित लाभ।</li>
+                    </ul>
+                    <a class="button button-whatsapp"
+                       href="https://wa.me/916206574744?text=नमस्ते%20संतोष%20जी%2C%20मुझे%20हेल्थ%20इंश्योरेंस%20पॉलिसी%20की%20जानकारी%20चाहिए।"
+                       target="_blank" rel="noopener noreferrer">व्हाट्सएप पर जानकारी लें</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+                     alt="सड़क पर खड़ी कार" loading="lazy">
+                <div class="card-body">
+                    <h3>कार इंश्योरेंस</h3>
+                    <ul>
+                        <li>चुने गए कवर के अनुसार दुर्घटना, चोरी और प्राकृतिक आपदाओं से सुरक्षा।</li>
+                        <li>पॉलिसी और बीमा कंपनी के नेटवर्क के अनुसार कैशलेस गैरेज सुविधा।</li>
+                        <li>थर्ड-पार्टी, ओन-डैमेज और ज़ीरो-डेप्रिसिएशन जैसे विकल्प उपलब्ध हो सकते हैं।</li>
+                    </ul>
+                    <a class="button button-whatsapp"
+                       href="https://wa.me/916206574744?text=नमस्ते%20संतोष%20जी%2C%20मुझे%20कार%20इंश्योरेंस%20पॉलिसी%20की%20जानकारी%20चाहिए।"
+                       target="_blank" rel="noopener noreferrer">व्हाट्सएप पर जानकारी लें</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+                     alt="मोटरसाइकिल" loading="lazy">
+                <div class="card-body">
+                    <h3>बाइक इंश्योरेंस</h3>
+                    <ul>
+                        <li>थर्ड-पार्टी और ओन-डैमेज कवर के विकल्प।</li>
+                        <li>थर्ड-पार्टी बीमा से जुड़ी कानूनी आवश्यकताओं के बारे में जानकारी।</li>
+                        <li>चोरी और नुकसान पर क्लेम, पॉलिसी की शर्तों और स्वीकृति के अधीन।</li>
+                    </ul>
+                    <a class="button button-whatsapp"
+                       href="https://wa.me/916206574744?text=नमस्ते%20संतोष%20जी%2C%20मुझे%20बाइक%20इंश्योरेंस%20पॉलिसी%20की%20जानकारी%20चाहिए।"
+                       target="_blank" rel="noopener noreferrer">व्हाट्सएप पर जानकारी लें</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+                     alt="बाहर समय बिताता परिवार" loading="lazy">
+                <div class="card-body">
+                    <h3>जीवन बीमा (Life / Term Insurance)</h3>
+                    <ul>
+                        <li>चुनी गई पॉलिसी के अनुसार परिवार के लिए आर्थिक सुरक्षा।</li>
+                        <li>पात्रता और पॉलिसी शर्तों के अनुसार अलग-अलग लाइफ कवर विकल्प।</li>
+                        <li>बचत और निवेश से जुड़ी योजनाओं के लाभ उनके नियमों पर निर्भर करते हैं।</li>
+                    </ul>
+                    <a class="button button-whatsapp"
+                       href="https://wa.me/916206574744?text=नमस्ते%20संतोष%20जी%2C%20मुझे%20जीवन%20बीमा%20पॉलिसी%20की%20जानकारी%20चाहिए।"
+                       target="_blank" rel="noopener noreferrer">व्हाट्सएप पर जानकारी लें</a>
+                </div>
+            </article>
+        </section>
+        <p class="disclaimer">बीमा लाभ, पात्रता और क्लेम पॉलिसी के नियमों व शर्तों के अधीन हैं।</p>
+    </main>
+
+    <a class="button button-whatsapp floating-whatsapp"
+       href="https://wa.me/916206574744?text=नमस्ते%20संतोष%20जी%2C%20मुझे%20बीमा%20पॉलिसी%20की%20जानकारी%20चाहिए।"
+       target="_blank" rel="noopener noreferrer" aria-label="व्हाट्सएप पर संतोष कुमार ओझा से संपर्क करें">
+        💬 व्हाट्सएप करें
+    </a>
+
+    <footer>
+        <p>© 2026 संतोष कुमार ओझा | संपर्क: <a href="tel:+916206574744">+91 6206574744</a></p>
+    </footer>
+</body>
+</html>

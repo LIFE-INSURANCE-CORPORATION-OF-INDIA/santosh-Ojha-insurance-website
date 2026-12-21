@@ -15,4 +15,4 @@ A responsive Hindi-language static website for insurance inquiries.
 
 Enable Pages in the repository settings by selecting **Deploy from a branch**, `main`, and `/ (root)`. Once the deployment completes, open the repository's GitHub Pages URL from the Pages settings.
 
-Website: https://life-insurance-corporation-of-india.github.io/santosh-Ojha-insurance-website/
+Website: https://Life-Insurance-Corporation-of-India.github.io/santosh-Ojha-insurance-website/
